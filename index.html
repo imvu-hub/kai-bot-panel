@@ -1,1 +1,309 @@
 
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#09090d">
+<meta name="description" content="KAI BOT: juegos y entretenimiento para IMVU.">
+<title>KAI BOT | Panel Oficial</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+:root{--red:#ff1744;--bg:#09090d;--panel:#17141b;--line:#64243a}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#32101b,#09090d 60%);color:white;font-family:Arial,sans-serif;min-height:100vh}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+header{position:sticky;top:0;z-index:5;background:#09090deF;backdrop-filter:blur(12px);border-bottom:1px solid #ffffff18;padding:16px 5%;display:flex;justify-content:space-between;align-items:center}
+.brand{font-size:22px;font-weight:900;letter-spacing:3px}.brand span,.glow{color:var(--red);text-shadow:0 0 12px #ff1744}
+button,.btn{border:1px solid #a52b49;background:#21121a;color:white;border-radius:10px;padding:11px 15px;transition:.2s}
+button:hover,.btn:hover{box-shadow:0 0 18px #ff174455;transform:translateY(-2px)}
+.primary{background:linear-gradient(135deg,#ff1744,#8b0929);font-weight:bold}
+.discord{border-color:#687cff;background:#171a35}
+main{position:relative;z-index:1}
+.home{min-height:82vh;display:grid;place-items:center;text-align:center;padding:45px 18px}
+.hero{max-width:740px}
+.crown{color:#d8b56a;font-size:30px}
+.robot{width:150px;height:150px;margin:20px auto;border-radius:35px;background:linear-gradient(145deg,#34343d,#101015);border:2px solid #c7c7d0;box-shadow:0 0 35px #ff174455;display:grid;place-items:center}
+.robot svg{width:120px}
+h1{font-size:clamp(38px,8vw,66px);letter-spacing:4px;margin:10px}
+.hero p,.muted{color:#bcb8c2;line-height:1.6}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.dashboard{max-width:1100px;margin:auto;padding:28px 18px 50px}
+.strip{border:1px solid var(--line);background:linear-gradient(110deg,#241018,#17151c);border-radius:16px;padding:18px;margin-bottom:22px;display:flex;align-items:center;gap:15px}
+.strip .robot-small{font-size:36px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:13px}
+.tile{min-height:120px;background:linear-gradient(145deg,#1b171e,#0e0d12);border:1px solid #542333;border-radius:15px;padding:16px 10px;text-align:center}
+.tile .ico{font-size:27px;display:block;margin-bottom:11px}
+.tile strong{font-size:13px;letter-spacing:.5px}
+.panel{max-width:850px;margin:25px auto;padding:24px 18px;border:1px solid #68283d;border-radius:18px;background:linear-gradient(145deg,#19151c,#0d0c11);box-shadow:0 0 30px #0008}
+.panel h2{color:#ff4666;margin-top:0}
+.item{padding:14px;margin:10px 0;background:#ffffff08;border:1px solid #ffffff14;border-radius:11px;overflow:hidden}
+.item p{color:#bbb;line-height:1.5;margin:7px 0}
+input,select{width:100%;background:#09090d;border:1px solid #713047;color:white;padding:12px;border-radius:9px;margin:8px 0}
+.copy{float:right;background:#30121e;color:#ff8ba0;border:1px solid #87304a;padding:7px 10px}
+.note{font-size:13px;color:#aaa;line-height:1.6}
+footer{text-align:center;padding:25px;color:#777;border-top:1px solid #ffffff12;font-size:13px}
+a{color:#ff8299}
+.rose{position:fixed;z-index:0;pointer-events:none;color:#a51b38;opacity:.18;font-size:30px}
+.rose.a{top:18px;left:14px}.rose.b{bottom:18px;right:14px}
+#installButton{display:none}
+.notification{border-left:3px solid var(--red)}
+@media(max-width:550px){header{padding:13px 4%}.brand{font-size:18px}.panel{padding:18px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<div class="rose a">🌹</div><div class="rose b">🌹</div>
+
+<header>
+ <div class="brand">♛ KAI <span>BOT</span></div>
+ <button onclick="goHome()">⌂ Inicio</button>
+</header>
+
+<main>
+<section id="home" class="home">
+ <div class="hero">
+  <div class="crown">♛</div>
+  <div class="robot">
+   <svg viewBox="0 0 120 120" fill="none" aria-label="Mascota robot de KAI BOT">
+    <path d="M60 12V23" stroke="#ddd" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="60" cy="9" r="5" fill="#ff3154"/>
+    <rect x="17" y="27" width="86" height="70" rx="22" fill="#292932" stroke="#c7c7d0" stroke-width="3"/>
+    <rect x="27" y="39" width="66" height="43" rx="13" fill="#090a10" stroke="#777"/>
+    <path d="M39 59h13M68 59h13" stroke="#ff3154" stroke-width="7" stroke-linecap="round"/>
+    <path d="M48 88h24" stroke="#aaa" stroke-width="3" stroke-linecap="round"/>
+    <path d="M10 52h7M103 52h7" stroke="#c7c7d0" stroke-width="5" stroke-linecap="round"/>
+   </svg>
+  </div>
+  <div class="crown">♛</div>
+  <h1>KAI <span class="glow">BOT</span></h1>
+  <h2>Tu diversión comienza aquí</h2>
+  <p>Bienvenido al centro oficial de KAI BOT. Juegos, entretenimiento y diversión para tu sala de IMVU.</p>
+  <div class="actions">
+   <button class="primary" onclick="start()">COMENZAR ➜</button>
+   <a href="https://discord.gg/DVP4PcdxA"><button class="discord">Discord</button></a>
+   <button id="installButton" class="primary" onclick="installApp()">📱 Instalar aplicación</button>
+  </div>
+  <p class="note">♛ KAI BOT · Diversión para tu sala</p>
+ </div>
+</section>
+
+<section id="dashboard" class="dashboard hidden">
+ <div class="strip">
+  <div class="robot-small">🤖</div>
+  <div><strong>¡Bienvenido al panel de KAI BOT!</strong><p class="muted">Elige una sección para descubrir sus funciones.</p></div>
+ </div>
+ <div class="grid">
+  <button class="tile" onclick="openPanel('welcome')"><span class="ico">👑</span><strong>BIENVENIDA</strong></button>
+  <button class="tile" onclick="openPanel('games')"><span class="ico">🎮</span><strong>JUEGOS</strong></button>
+  <button class="tile" onclick="openPanel('commands')"><span class="ico">⌨️</span><strong>COMANDOS</strong></button>
+  <button class="tile" onclick="openPanel('language')"><span class="ico">🌐</span><strong>IDIOMA</strong></button>
+  <button class="tile" onclick="openPanel('status')"><span class="ico">📡</span><strong>ESTADO</strong></button>
+  <button class="tile" onclick="openPanel('help')"><span class="ico">❔</span><strong>AYUDA</strong></button>
+  <button class="tile" onclick="openPanel('news')"><span class="ico">📢</span><strong>NOVEDADES</strong></button>
+  <button class="tile" onclick="openPanel('notifications')"><span class="ico">🔔</span><strong>NOTIFICACIONES</strong></button>
+  <button class="tile" onclick="openPanel('guide')"><span class="ico">📖</span><strong>GUÍA RÁPIDA</strong></button>
+  <button class="tile" onclick="openPanel('ranking')"><span class="ico">🏆</span><strong>RANKING</strong></button>
+  <button class="tile" onclick="openPanel('rules')"><span class="ico">📜</span><strong>REGLAS</strong></button>
+  <button class="tile" onclick="openPanel('faq')"><span class="ico">💬</span><strong>PREGUNTAS FRECUENTES</strong></button>
+  <button class="tile" onclick="openPanel('profile')"><span class="ico">🤖</span><strong>PERFIL DEL BOT</strong></button>
+ </div>
+</section>
+
+<section id="panel" class="panel hidden">
+ <button onclick="backToMenu()">← Volver al panel</button>
+ <div id="panelContent"></div>
+</section>
+</main>
+
+<footer>♛ KAI BOT · Panel oficial · IMVU</footer>
+
+<script>
+const botProfile="https://www.imvu.com/next/av/kaixbot/";
+const discord="https://discord.gg/DVP4PcdxA";
+let deferredInstallPrompt=null;
+
+function game(command,name,description){
+ return `<div class="item"><button class="copy" onclick="copyText('${command}')">Copiar</button><strong class="glow">${command}</strong><p><b>${name}</b> — ${description}</p></div>`;
+}
+
+const gamesHTML=
+ game("!botella","Juego de la botella","Inicia una ronda de preguntas y retos divertidos y apropiados para la sala.")+
+ game("!trivia","Trivia","Pon a prueba tus conocimientos con preguntas generales.")+
+ game("!adivinanza","Adivinanzas","Resuelve acertijos y descubre la respuesta.")+
+ game("!dados","Dados","Juega una ronda de dados y prueba tu suerte.")+
+ game("!quien","¿Quién?","Elige al azar a un participante para situaciones divertidas y chismosas.")+
+ game("!numero","Número","Participa en el juego de números.")+
+ game("!suerte","Suerte","Descubre qué tan afortunado eres en esta ronda.")+
+ game("!ranking","Ranking","Consulta la clasificación cuando esté conectada.")+
+ game("!emoji","Emoji","Acepta desafíos y adivina usando emojis.");
+
+const commandsHTML=game("!help","Ayuda","Muestra la lista de comandos generales disponibles.");
+
+const panels={
+welcome:`<h2>👑 Bienvenida</h2>
+<p>¡Prepara tu sala para la diversión con KAI BOT!</p>
+<a href="${botProfile}" target="_blank" rel="noopener"><button class="primary">Agregar como amigo al bot</button></a>
+<h3>Conecta tu sala</h3><p>Para usar el bot, añádelo a tu sala.</p>
+<input id="roomInput" placeholder="Pega el código o enlace de tu sala de IMVU">
+<button class="primary" onclick="checkRoom()">Entrar</button>
+<p id="roomMessage" class="note">Introduce el código o enlace de tu sala.</p>
+<p class="note">La conexión real requiere integrar el sistema del bot. Este formulario todavía no conecta automáticamente con IMVU.</p>`,
+
+games:`<h2>🎮 Juegos disponibles</h2><p>Consulta los juegos y sus comandos.</p>${gamesHTML}<p class="note">Los comandos se ejecutarán desde el bot cuando esté integrado en IMVU.</p>`,
+
+commands:`<h2>⌨️ Comandos generales</h2>
+<p>Busca un comando por su nombre o descripción.</p>
+<input id="commandSearch" placeholder="🔎 Buscar comando..." oninput="filterCommands(this.value)">
+<div id="commandResults">${commandsHTML}</div>
+<p id="noCommands" class="note hidden">No se encontraron comandos.</p>`,
+
+language:`<h2>🌐 Idioma</h2><p>Selecciona el idioma de la interfaz.</p>
+<select id="languageSelect" onchange="setLanguage(this.value)">
+<option value="es">Español</option><option value="en">English</option>
+<option value="pt">Português</option><option value="fr">Français</option>
+<option value="de">Deutsch</option><option value="it">Italiano</option></select>
+<p id="languageMessage" class="note">Idioma seleccionado: Español.</p>`,
+
+status:`<h2>📡 Estado del sistema</h2>
+<div class="item"><b>Panel web</b><p>Disponible.</p></div>
+<div class="item"><b>Bot de IMVU</b><p>Pendiente de integración.</p></div>
+<div class="item"><b>Juegos</b><p>Secciones informativas preparadas; ejecución pendiente de conectar el bot.</p></div>
+<p class="note">El estado mostrado no es una conexión en tiempo real.</p>`,
+
+help:`<h2>❔ Ayuda</h2>
+<div class="item"><b>1. Revisa la guía rápida</b><p>Consulta los pasos para comenzar.</p></div>
+<div class="item"><b>2. Consulta los comandos</b><p>Encuentra los comandos generales y de juegos.</p></div>
+<div class="item"><b>3. Discord</b><p><a href="${discord}" target="_blank" rel="noopener">Unirse a Discord</a></p></div>`,
+
+news:`<h2>📢 Novedades</h2>
+<div class="item"><b>Panel KAI BOT</b><p>Diseño renovado con estilo futurista y detalles metálicos.</p></div>
+<div class="item"><b>Sección de juegos</b><p>Catálogo de juegos y sus comandos.</p></div>
+<div class="item"><b>Nuevas herramientas</b><p>Buscador de comandos, notificaciones e instalación como aplicación.</p></div>`,
+
+notifications:`<h2>🔔 Centro de notificaciones</h2>
+<p>Aquí aparecerán los avisos y novedades del panel.</p>
+<div class="item notification"><b>👑 Bienvenido a KAI BOT</b><p>Ya puedes explorar las secciones del panel.</p><small class="muted">Aviso del sistema</small></div>
+<div class="item notification"><b>🎮 Juegos disponibles</b><p>Consulta la sección Juegos para conocer los comandos.</p><small class="muted">Información</small></div>
+<div class="item notification"><b>📱 Instala KAI BOT</b><p>Si tu navegador ofrece la instalación, puedes añadirlo a la pantalla de inicio.</p><small class="muted">Consejo</small></div>
+<p class="note">Estos son avisos informativos de la página. No son mensajes en tiempo real enviados por el bot.</p>`,
+
+guide:`<h2>📖 Guía rápida</h2>
+<div class="item"><b>01 · Conoce el panel</b><p>Entra en Comenzar y selecciona una sección.</p></div>
+<div class="item"><b>02 · Agrega el bot</b><p>Abre Bienvenida y pulsa Agregar como amigo al bot.</p></div>
+<div class="item"><b>03 · Añade tu sala</b><p>Introduce el código o enlace de tu sala.</p></div>
+<div class="item"><b>04 · Consulta los juegos</b><p>Revisa los comandos en la sección Juegos.</p></div>
+<p class="note">La ejecución de comandos requiere integrar el bot real.</p>`,
+
+ranking:`<h2>🏆 Ranking</h2>
+<div class="item"><b>Clasificación</b><p>El ranking estará disponible cuando se conecte el sistema de puntuaciones.</p></div>
+<p class="note">Todavía no hay puntuaciones reales. No se muestran resultados inventados.</p>`,
+
+rules:`<h2>📜 Reglas de la sala</h2>
+<div class="item">1. Respeta a todos los participantes.</div>
+<div class="item">2. Evita insultos y provocaciones.</div>
+<div class="item">3. No hagas spam de mensajes.</div>
+<div class="item">4. Respeta las decisiones de moderación.</div>
+<div class="item">5. Diviértete sin incomodar a los demás.</div>`,
+
+faq:`<h2>💬 Preguntas frecuentes</h2>
+<div class="item"><b>¿KAI BOT ya está conectado?</b><p>La página está publicada; el bot necesita su propia integración.</p></div>
+<div class="item"><b>¿Puedo usar el panel desde el celular?</b><p>Sí, está diseñado para adaptarse a móviles.</p></div>
+<div class="item"><b>¿Los juegos funcionan desde esta página?</b><p>No. Los comandos se ejecutarán desde el bot integrado en IMVU.</p></div>
+<div class="item"><b>¿Dónde encuentro Discord?</b><p>En el botón Discord de la página principal o en Ayuda.</p></div>`,
+
+profile:`<h2>🤖 Perfil del bot</h2>
+<div class="item"><b>Nombre</b><p>KAI BOT</p></div>
+<div class="item"><b>Plataforma</b><p>IMVU</p></div>
+<div class="item"><b>Especialidad</b><p>Bienvenida, juegos y entretenimiento.</p></div>
+<div class="item"><b>Perfil oficial</b><p><a href="${botProfile}" target="_blank" rel="noopener">Visitar perfil de KAI BOT</a></p></div>
+<div class="item"><b>Comunidad</b><p><a href="${discord}" target="_blank" rel="noopener">Unirse a Discord</a></p></div>`
+};
+
+function start(){
+ document.getElementById("home").classList.add("hidden");
+ document.getElementById("dashboard").classList.remove("hidden");
+ document.getElementById("panel").classList.add("hidden");
+ window.scrollTo(0,0);
+}
+function goHome(){
+ document.getElementById("home").classList.remove("hidden");
+ document.getElementById("dashboard").classList.add("hidden");
+ document.getElementById("panel").classList.add("hidden");
+ window.scrollTo(0,0);
+}
+function openPanel(id){
+ document.getElementById("dashboard").classList.add("hidden");
+ document.getElementById("panel").classList.remove("hidden");
+ document.getElementById("panelContent").innerHTML=panels[id]||"<h2>Sección</h2>";
+ window.scrollTo(0,0);
+}
+function backToMenu(){
+ document.getElementById("panel").classList.add("hidden");
+ document.getElementById("dashboard").classList.remove("hidden");
+ window.scrollTo(0,0);
+}
+function checkRoom(){
+ const value=document.getElementById("roomInput").value.trim();
+ const message=document.getElementById("roomMessage");
+ if(!value){message.textContent="Escribe el código o enlace de tu sala.";return}
+ if(value.length<4){message.textContent="El código parece demasiado corto. Revísalo.";return}
+ message.textContent="Formato recibido. La conexión real estará disponible cuando se integre el bot.";
+}
+function copyText(value){
+ if(navigator.clipboard&&window.isSecureContext){
+  navigator.clipboard.writeText(value).then(()=>alert("Comando copiado: "+value)).catch(()=>fallbackCopy(value));
+ }else fallbackCopy(value);
+}
+function fallbackCopy(value){
+ const input=document.createElement("textarea");
+ input.value=value;document.body.appendChild(input);input.select();
+ try{document.execCommand("copy");alert("Comando copiado: "+value)}
+ catch(e){alert("Copia manualmente: "+value)}
+ input.remove();
+}
+function filterCommands(query){
+ const q=query.toLowerCase().trim();
+ const holder=document.getElementById("commandResults");
+ const entries=[...holder.querySelectorAll(".item")];
+ let visible=0;
+ entries.forEach(entry=>{
+  const match=entry.textContent.toLowerCase().includes(q);
+  entry.style.display=match?"":"none";
+  if(match)visible++;
+ });
+ document.getElementById("noCommands").classList.toggle("hidden",visible>0);
+}
+function setLanguage(lang){
+ const names={es:"Español",en:"English",pt:"Português",fr:"Français",de:"Deutsch",it:"Italiano"};
+ document.getElementById("languageMessage").textContent="Idioma seleccionado: "+names[lang]+". La traducción completa de todos los paneles se incorporará en una actualización posterior.";
+}
+window.addEventListener("beforeinstallprompt",event=>{
+ event.preventDefault();
+ deferredInstallPrompt=event;
+ document.getElementById("installButton").style.display="inline-block";
+});
+async function installApp(){
+ if(!deferredInstallPrompt){
+  alert("Si no aparece la instalación, abre el menú de tu navegador y selecciona 'Añadir a pantalla de inicio' o 'Instalar aplicación'.");
+  return;
+ }
+ deferredInstallPrompt.prompt();
+ await deferredInstallPrompt.userChoice;
+ deferredInstallPrompt=null;
+ document.getElementById("installButton").style.display="none";
+}
+window.addEventListener("appinstalled",()=>{
+ document.getElementById("installButton").style.display="none";
+});
+if("serviceWorker" in navigator){
+ window.addEventListener("load",()=>{
+  navigator.serviceWorker.register("./sw.js").catch(error=>console.log("Service worker:",error));
+ });
+}
+</script>
+</body>
+</html>
+
