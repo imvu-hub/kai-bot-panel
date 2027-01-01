@@ -1,20 +1,24 @@
-
 {
-  "name": "KAI BOT",
-  "short_name": "KAI BOT",
-  "description": "Juegos y entretenimiento para IMVU",
+  "name": "Kai Panel",
+  "short_name": "Kai Panel",
+  "description": "Panel oficial de KAI BOT: bienvenida, juegos y entretenimiento para tu sala de IMVU.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#09090d",
-  "theme_color": "#09090d",
+  "background_color": "#1F0F10",
+  "theme_color": "#1F0F10",
   "icons": [
     {
-      "src": "./icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "src": "kai-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "kai-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
     }
   ]
 }
-
