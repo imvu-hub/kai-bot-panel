@@ -9,13 +9,13 @@
   "theme_color": "#1F0F10",
   "icons": [
     {
-      "src": "kai-icon-192.png",
+      "src": "kai_panel_icono_192x192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "kai-icon-512.png",
+      "src": "kai_panel_icono_512x512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
