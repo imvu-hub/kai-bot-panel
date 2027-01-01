@@ -1,591 +1,820 @@
-
-<!DOCTYPE html>
-<html lang="es">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#090910">
-<meta name="description" content="KAI BOT: juegos y entretenimiento para IMVU.">
-<title>KAI BOT | Panel Oficial</title>
-<link rel="manifest" href="manifest.json">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-
-<style>
-:root{
---red:#ff3864;
---red2:#c20b42;
---bg:#090910;
---panel:#171421;
---line:#554052;
---silver:#e0d5e2;
---muted:#b4a8ba;
-}
-
-*{box-sizing:border-box}
-
-body{
-margin:0;
-background:
-radial-gradient(ellipse at 10% 15%,#8c174b44,transparent 38%),
-radial-gradient(ellipse at 90% 25%,#58316c35,transparent 38%),
-radial-gradient(ellipse at 50% 100%,#a51b4030,transparent 45%),
-#090910;
-color:white;
-font-family:Arial,sans-serif;
-min-height:100vh;
-}
-
-body::before{
-content:"";
-position:fixed;
-inset:0;
-pointer-events:none;
-z-index:0;
-opacity:.24;
-background-image:
-radial-gradient(#ff8aa522 1px,transparent 1px),
-radial-gradient(#ffffff12 1px,transparent 1px);
-background-size:35px 35px,70px 70px;
-}
-
-button,input,select{font:inherit}
-button{cursor:pointer}
-.hidden{display:none!important}
-
-header{
-position:sticky;
-top:0;
-z-index:5;
-background:linear-gradient(110deg,#100d18ed,#1b101ced);
-backdrop-filter:blur(12px);
-border-bottom:1px solid #ff638044;
-padding:16px 5%;
-display:flex;
-justify-content:space-between;
-align-items:center;
-}
-
-.brand{
-font-size:22px;
-font-weight:900;
-letter-spacing:3px;
-text-shadow:0 0 22px #ff386455;
-}
-
-.brand span,.glow{
-color:var(--red);
-text-shadow:0 0 20px #ff386488,0 0 35px #ff174455;
-}
-
-button,.btn{
-border:1px solid #60495d;
-background:linear-gradient(145deg,#302437,#17131f);
-color:white;
-border-radius:10px;
-padding:11px 15px;
-transition:.2s;
-}
-
-button:hover,.btn:hover{
-border-color:#ff7898;
-box-shadow:0 8px 28px #ff174444;
-transform:translateY(-2px);
-}
-
-.primary{
-background:linear-gradient(120deg,#ff5278,#b30b42);
-border-color:#ff91a8;
-box-shadow:0 5px 28px #ff174455;
-font-weight:bold;
-}
-
-.discord{
-background:linear-gradient(130deg,#51418d,#25203f);
-border-color:#9180ff;
-}
-
-main{position:relative;z-index:1}
-
-.home{
-position:relative;
-min-height:82vh;
-display:grid;
-place-items:center;
-text-align:center;
-padding:45px 18px;
-}
-
-.hero{max-width:740px}
-
-.crown{
-color:#ff9ab5;
-font-size:30px;
-text-shadow:0 0 20px #ff3864;
-}
-
-.robot{
-width:150px;
-height:150px;
-margin:20px auto;
-border-radius:35px;
-background:linear-gradient(145deg,#514052,#211827 65%,#101019);
-border:2px solid #ff9ab477;
-box-shadow:
-0 0 0 10px #ff8aa50a,
-0 0 90px #ff174455,
-inset 0 0 45px #ffffff12;
-display:grid;
-place-items:center;
-}
-
-.robot svg{width:120px}
-
-h1{
-font-size:clamp(38px,8vw,66px);
-letter-spacing:4px;
-margin:10px;
-}
-
-.hero h2{color:#ffe0e9}
-.hero p,.muted{color:#c0b4c5;line-height:1.6}
-
-.actions{
-display:flex;
-gap:10px;
-justify-content:center;
-flex-wrap:wrap;
-margin-top:22px;
-}
-
-.dashboard{
-max-width:1100px;
-margin:auto;
-padding:65px 18px 50px;
-}
-
-.strip{
-border:1px solid #ff638055;
-background:
-radial-gradient(circle at 100% 0%,#ff386422,transparent 45%),
-linear-gradient(110deg,#281827,#171421 65%,#321526);
-border-radius:16px;
-padding:18px;
-margin-bottom:22px;
-display:flex;
-align-items:center;
-gap:15px;
-box-shadow:0 15px 45px #0006,0 0 30px #ff174411;
-}
-
-.strip .robot-small{font-size:36px}
-
-.grid{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
-gap:13px;
-}
-
-.tile{
-min-height:120px;
-background:
-radial-gradient(circle at 100% 0%,#ff38641c,transparent 48%),
-linear-gradient(145deg,#251b2c,#15131d 75%);
-border:1px solid #ffffff20;
-border-radius:15px;
-padding:16px 10px;
-text-align:center;
-box-shadow:0 12px 35px #0005;
-}
-
-.tile:hover{
-border-color:#ff7898;
-background:
-radial-gradient(circle at 100% 0%,#ff386433,transparent 55%),
-linear-gradient(145deg,#392035,#1b1725);
-box-shadow:0 12px 35px #ff174422;
-}
-
-.tile .ico{
-font-size:27px;
-display:block;
-margin-bottom:11px;
-filter:drop-shadow(0 0 12px #ff638866);
-}
-
-.tile strong{
-font-size:13px;
-letter-spacing:.5px;
-}
-
-.panel{
-max-width:850px;
-margin:25px auto;
-padding:24px 18px;
-border:1px solid #ff638055;
-border-radius:18px;
-background:
-radial-gradient(circle at 100% 0%,#ff386418,transparent 45%),
-linear-gradient(145deg,#211827f8,#11111af8);
-box-shadow:0 25px 80px #0009,0 0 45px #ff174418;
-}
-
-.panel h2{
-color:#ff7898;
-margin-top:0;
-text-shadow:0 0 20px #ff174433;
-}
-
-.item{
-padding:14px;
-margin:10px 0;
-background:linear-gradient(110deg,#ff38640c,transparent),#ffffff05;
-border:1px solid #ffffff20;
-border-radius:11px;
-overflow:hidden;
-}
-
-.item:hover{
-border-color:#ff789866;
-background:#ff38640d;
-}
-
-.item p{
-color:#bbb;
-line-height:1.5;
-margin:7px 0;
-}
-
-input,select{
-width:100%;
-background:#100e18;
-border:1px solid #665064;
-color:white;
-padding:12px;
-border-radius:9px;
-margin:8px 0;
-}
-
-input:focus,select:focus{
-outline:none;
-border-color:#ff6388;
-box-shadow:0 0 18px #ff174433;
-}
-
-.copy{
-float:right;
-background:#30121e;
-color:#ff8ba0;
-border:1px solid #87304a;
-padding:7px 10px;
-}
-
-.note{
-font-size:13px;
-color:#aaa;
-line-height:1.6;
-}
-
-footer{
-text-align:center;
-padding:25px;
-color:#b4a8ba;
-border-top:1px solid #ff638833;
-background:linear-gradient(90deg,transparent,#ff38640a,transparent);
-font-size:13px;
-}
-
-a{color:#ff8299}
-
-#installButton{display:none}
-
-.notification{border-left:3px solid var(--red)}
-
-@media(max-width:550px){
-header{padding:13px 4%}
-.brand{font-size:18px}
-.panel{padding:18px}
-.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-</style>
-</head>
-
-<body>
-
-<header>
- <div class="brand">♛ KAI <span>BOT</span></div>
- <button onclick="goHome()">⌂ Inicio</button>
-</header>
-
-<main>
-
-<section id="home" class="home">
- <div class="hero">
-  <div class="crown">✦</div>
-
-  <div class="robot">
-   <svg viewBox="0 0 120 120" fill="none" aria-label="Mascota robot de KAI BOT">
-    <path d="M60 12V23" stroke="#ddd" stroke-width="5" stroke-linecap="round"/>
-    <circle cx="60" cy="9" r="5" fill="#ff3154"/>
-    <rect x="17" y="27" width="86" height="70" rx="22" fill="#292932" stroke="#c7c7d0" stroke-width="3"/>
-    <rect x="27" y="39" width="66" height="43" rx="13" fill="#090a10" stroke="#777"/>
-    <path d="M39 59h13M68 59h13" stroke="#ff3154" stroke-width="7" stroke-linecap="round"/>
-    <path d="M48 88h24" stroke="#aaa" stroke-width="3" stroke-linecap="round"/>
-    <path d="M10 52h7M103 52h7" stroke="#c7c7d0" stroke-width="5" stroke-linecap="round"/>
-   </svg>
-  </div>
-
-  <div class="crown">✦</div>
-  <h1>KAI <span class="glow">BOT</span></h1>
-  <h2>Tu diversión comienza aquí</h2>
-  <p>Bienvenido al centro oficial de KAI BOT. Juegos, entretenimiento y diversión para tu sala de IMVU.</p>
-
-  <div class="actions">
-   <button class="primary" onclick="start()">COMENZAR ➜</button>
-   <a href="https://discord.gg/DVP4PcdxA"><button class="discord">Discord</button></a>
-   <button id="installButton" class="primary" onclick="installApp()">📱 Instalar aplicación</button>
-  </div>
-
-  <p class="note">✦ BUENA VIBRA · DIVERSIÓN SIN LÍMITES</p>
- </div>
-</section>
-
-<section id="dashboard" class="dashboard hidden">
- <div class="strip">
-  <div class="robot-small">🤖</div>
-  <div>
-   <strong>¡Bienvenido al panel de KAI BOT!</strong>
-   <p class="muted">Un lugar para divertirse. Elige una sección para descubrir sus funciones.</p>
-  </div>
- </div>
-
- <div class="grid">
-  <button class="tile" onclick="openPanel('welcome')"><span class="ico">👑</span><strong>BIENVENIDA</strong></button>
-  <button class="tile" onclick="openPanel('games')"><span class="ico">🎮</span><strong>JUEGOS</strong></button>
-  <button class="tile" onclick="openPanel('commands')"><span class="ico">⌨️</span><strong>COMANDOS</strong></button>
-  <button class="tile" onclick="openPanel('language')"><span class="ico">🌐</span><strong>IDIOMA</strong></button>
-  <button class="tile" onclick="openPanel('status')"><span class="ico">📡</span><strong>ESTADO</strong></button>
-  <button class="tile" onclick="openPanel('help')"><span class="ico">❔</span><strong>AYUDA</strong></button>
-  <button class="tile" onclick="openPanel('news')"><span class="ico">📢</span><strong>NOVEDADES</strong></button>
-  <button class="tile" onclick="openPanel('notifications')"><span class="ico">🔔</span><strong>NOTIFICACIONES</strong></button>
-  <button class="tile" onclick="openPanel('guide')"><span class="ico">📖</span><strong>GUÍA RÁPIDA</strong></button>
-  <button class="tile" onclick="openPanel('ranking')"><span class="ico">🏆</span><strong>RANKING</strong></button>
-  <button class="tile" onclick="openPanel('rules')"><span class="ico">📜</span><strong>REGLAS</strong></button>
-  <button class="tile" onclick="openPanel('faq')"><span class="ico">💬</span><strong>PREGUNTAS FRECUENTES</strong></button>
-  <button class="tile" onclick="openPanel('profile')"><span class="ico">🤖</span><strong>PERFIL DEL BOT</strong></button>
- </div>
-</section>
-
-<section id="panel" class="panel hidden">
- <button onclick="backToMenu()">← Volver al panel</button>
- <div id="panelContent"></div>
-</section>
-
-</main>
-
-<footer>✦ KAI BOT · Panel oficial · IMVU</footer>
-
-<script>
-const botProfile="https://www.imvu.com/next/av/kaixbot/";
-const discord="https://discord.gg/DVP4PcdxA";
-let deferredInstallPrompt=null;
-
-function game(command,name,description){
- return `<div class="item"><button class="copy" onclick="copyText('${command}')">Copiar</button><strong class="glow">${command}</strong><p><b>${name}</b> — ${description}</p></div>`;
-}
-
-const gamesHTML=
- game("!botella","Juego de la botella","Inicia una ronda de preguntas y retos divertidos y apropiados para la sala.")+
- game("!trivia","Trivia","Pon a prueba tus conocimientos con preguntas generales.")+
- game("!adivinanza","Adivinanzas","Resuelve acertijos y descubre la respuesta.")+
- game("!dados","Dados","Juega una ronda de dados y prueba tu suerte.")+
- game("!quien","¿Quién?","Elige al azar a un participante para situaciones divertidas y chismosas.")+
- game("!numero","Número","Participa en el juego de números.")+
- game("!suerte","Suerte","Descubre qué tan afortunado eres en esta ronda.")+
- game("!ranking","Ranking","Consulta la clasificación cuando esté conectada.")+
- game("!emoji","Emoji","Acepta desafíos y adivina usando emojis.");
-
-const commandsHTML=game("!help","Ayuda","Muestra la lista de comandos generales disponibles.");
-
-const panels={
-welcome:`<h2>👑 Bienvenida</h2>
-<p>¡Prepara tu sala para la diversión con KAI BOT!</p>
-<a href="${botProfile}" target="_blank" rel="noopener"><button class="primary">Agregar como amigo al bot</button></a>
-<h3>Conecta tu sala</h3><p>Para usar el bot, añádelo a tu sala.</p>
-<input id="roomInput" placeholder="Pega el código o enlace de tu sala de IMVU">
-<button class="primary" onclick="checkRoom()">Entrar</button>
-<p id="roomMessage" class="note">Introduce el código o enlace de tu sala.</p>
-<p class="note">La conexión real requiere integrar el sistema del bot. Este formulario todavía no conecta automáticamente con IMVU.</p>`,
-
-games:`<h2>🎮 Juegos disponibles</h2><p>Consulta los juegos y sus comandos.</p>${gamesHTML}<p class="note">Los comandos se ejecutarán desde el bot cuando esté integrado en IMVU.</p>`,
-
-commands:`<h2>⌨️ Comandos generales</h2>
-<p>Busca un comando por su nombre o descripción.</p>
-<input id="commandSearch" placeholder="🔎 Buscar comando..." oninput="filterCommands(this.value)">
-<div id="commandResults">${commandsHTML}</div>
-<p id="noCommands" class="note hidden">No se encontraron comandos.</p>`,
-
-language:`<h2>🌐 Idioma</h2><p>Selecciona el idioma de la interfaz.</p>
-<select id="languageSelect" onchange="setLanguage(this.value)">
-<option value="es">Español</option><option value="en">English</option>
-<option value="pt">Português</option><option value="fr">Français</option>
-<option value="de">Deutsch</option><option value="it">Italiano</option></select>
-<p id="languageMessage" class="note">Idioma seleccionado: Español.</p>`,
-
-status:`<h2>📡 Estado del sistema</h2>
-<div class="item"><b>Panel web</b><p>Disponible.</p></div>
-<div class="item"><b>Bot de IMVU</b><p>Pendiente de integración.</p></div>
-<div class="item"><b>Juegos</b><p>Secciones informativas preparadas; ejecución pendiente de conectar el bot.</p></div>
-<p class="note">El estado mostrado no es una conexión en tiempo real.</p>`,
-
-help:`<h2>❔ Ayuda</h2>
-<div class="item"><b>1. Revisa la guía rápida</b><p>Consulta los pasos para comenzar.</p></div>
-<div class="item"><b>2. Consulta los comandos</b><p>Encuentra los comandos generales y de juegos.</p></div>
-<div class="item"><b>3. Discord</b><p><a href="${discord}" target="_blank" rel="noopener">Unirse a Discord</a></p></div>`,
-
-news:`<h2>📢 Novedades</h2>
-<div class="item"><b>Panel KAI BOT</b><p>Diseño renovado con estilo futurista, detalles metálicos y buena vibra.</p></div>
-<div class="item"><b>Sección de juegos</b><p>Catálogo de juegos y sus comandos.</p></div>
-<div class="item"><b>Nuevas herramientas</b><p>Buscador de comandos, notificaciones e instalación como aplicación.</p></div>`,
-
-notifications:`<h2>🔔 Centro de notificaciones</h2>
-<p>Aquí aparecerán los avisos y novedades del panel.</p>
-<div class="item notification"><b>👑 Bienvenido a KAI BOT</b><p>Ya puedes explorar las secciones del panel.</p><small class="muted">Aviso del sistema</small></div>
-<div class="item notification"><b>🎮 Juegos disponibles</b><p>Consulta la sección Juegos para conocer los comandos.</p><small class="muted">Información</small></div>
-<div class="item notification"><b>📱 Instala KAI BOT</b><p>Si tu navegador ofrece la instalación, puedes añadirlo a la pantalla de inicio.</p><small class="muted">Consejo</small></div>
-<p class="note">Estos son avisos informativos de la página. No son mensajes en tiempo real enviados por el bot.</p>`,
-
-guide:`<h2>📖 Guía rápida</h2>
-<div class="item"><b>01 · Conoce el panel</b><p>Entra en Comenzar y selecciona una sección.</p></div>
-<div class="item"><b>02 · Agrega el bot</b><p>Abre Bienvenida y pulsa Agregar como amigo al bot.</p></div>
-<div class="item"><b>03 · Añade tu sala</b><p>Introduce el código o enlace de tu sala.</p></div>
-<div class="item"><b>04 · Consulta los juegos</b><p>Revisa los comandos en la sección Juegos.</p></div>
-<p class="note">La ejecución de comandos requiere integrar el bot real.</p>`,
-
-ranking:`<h2>🏆 Ranking</h2>
-<div class="item"><b>Clasificación</b><p>El ranking estará disponible cuando se conecte el sistema de puntuaciones.</p></div>
-<p class="note">Todavía no hay puntuaciones reales. No se muestran resultados inventados.</p>`,
-
-rules:`<h2>📜 Reglas de la sala</h2>
-<div class="item">1. Respeta a todos los participantes.</div>
-<div class="item">2. Evita insultos y provocaciones.</div>
-<div class="item">3. No hagas spam de mensajes.</div>
-<div class="item">4. Respeta las decisiones de moderación.</div>
-<div class="item">5. Diviértete sin incomodar a los demás.</div>`,
-
-faq:`<h2>💬 Preguntas frecuentes</h2>
-<div class="item"><b>¿KAI BOT ya está conectado?</b><p>La página está publicada; el bot necesita su propia integración.</p></div>
-<div class="item"><b>¿Puedo usar el panel desde el celular?</b><p>Sí, está diseñado para adaptarse a móviles.</p></div>
-<div class="item"><b>¿Los juegos funcionan desde esta página?</b><p>No. Los comandos se ejecutarán desde el bot integrado en IMVU.</p></div>
-<div class="item"><b>¿Dónde encuentro Discord?</b><p>En el botón Discord de la página principal o en Ayuda.</p></div>`,
-
-profile:`<h2>🤖 Perfil del bot</h2>
-<div class="item"><b>Nombre</b><p>KAI BOT</p></div>
-<div class="item"><b>Plataforma</b><p>IMVU</p></div>
-<div class="item"><b>Especialidad</b><p>Bienvenida, juegos y entretenimiento.</p></div>
-<div class="item"><b>Perfil oficial</b><p><a href="${botProfile}" target="_blank" rel="noopener">Visitar perfil de KAI BOT</a></p></div>
-<div class="item"><b>Comunidad</b><p><a href="${discord}" target="_blank" rel="noopener">Unirse a Discord</a></p></div>`
+<!DOCTYPE html><html lang="es" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1F0F10">
+  <meta name="description" content="KAI BOT: bienvenida, juegos y entretenimiento para tu sala de IMVU.">
+  <title>KAI BOT | Panel Oficial</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="c4310286239c874c===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-red': '#FF3864',
+        'discord': '#5865F2',
+        'discord-surface': '#2B2648',
+        'discord-on-surface': '#EAE8FF',
+        'dark-primary': '#FFB2B9',
+        'dark-on-primary': '#67001E',
+        'dark-primary-container': '#FF5070',
+        'dark-on-primary-container': '#4C0014',
+        'dark-secondary': '#FFB2B9',
+        'dark-on-secondary': '#67001E',
+        'dark-secondary-container': '#8A1F35',
+        'dark-on-secondary-container': '#FF9DA7',
+        'dark-tertiary': '#61DE93',
+        'dark-on-tertiary': '#00391D',
+        'dark-tertiary-container': '#19A561',
+        'dark-on-tertiary-container': '#002813',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1F0F10',
+        'dark-on-background': '#FADBDD',
+        'dark-surface': '#1F0F10',
+        'dark-surface-dim': '#190A0B',
+        'dark-surface-bright': '#483436',
+        'dark-surface-container-lowest': '#190A0B',
+        'dark-surface-container-low': '#281718',
+        'dark-surface-container': '#2C1B1C',
+        'dark-surface-container-high': '#382527',
+        'dark-surface-container-highest': '#433031',
+        'dark-on-surface': '#FADBDD',
+        'dark-surface-variant': '#5C3F42',
+        'dark-on-surface-variant': '#E4BDBF',
+        'dark-outline': '#AB888A',
+        'dark-outline-variant': '#5C3F42',
+        'dark-inverse-surface': '#FADBDD',
+        'dark-inverse-on-surface': '#3F2B2D',
+        'dark-inverse-primary': '#BE003F',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'code': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'code-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
 };
-
-function start(){
- document.getElementById("home").classList.add("hidden");
- document.getElementById("dashboard").classList.remove("hidden");
- document.getElementById("panel").classList.add("hidden");
- window.scrollTo(0,0);
-}
-
-function goHome(){
- document.getElementById("home").classList.remove("hidden");
- document.getElementById("dashboard").classList.add("hidden");
- document.getElementById("panel").classList.add("hidden");
- window.scrollTo(0,0);
-}
-
-function openPanel(id){
- document.getElementById("dashboard").classList.add("hidden");
- document.getElementById("panel").classList.remove("hidden");
- document.getElementById("panelContent").innerHTML=panels[id]||"<h2>Sección</h2>";
- window.scrollTo(0,0);
-}
-
-function backToMenu(){
- document.getElementById("panel").classList.add("hidden");
- document.getElementById("dashboard").classList.remove("hidden");
- window.scrollTo(0,0);
-}
-
-function checkRoom(){
- const value=document.getElementById("roomInput").value.trim();
- const message=document.getElementById("roomMessage");
- if(!value){message.textContent="Escribe el código o enlace de tu sala.";return}
- if(value.length<4){message.textContent="El código parece demasiado corto. Revísalo.";return}
- message.textContent="Formato recibido. La conexión real estará disponible cuando se integre el bot.";
-}
-
-function copyText(value){
- if(navigator.clipboard&&window.isSecureContext){
-  navigator.clipboard.writeText(value).then(()=>alert("Comando copiado: "+value)).catch(()=>fallbackCopy(value));
- }else fallbackCopy(value);
-}
-
-function fallbackCopy(value){
- const input=document.createElement("textarea");
- input.value=value;
- document.body.appendChild(input);
- input.select();
- try{
-  document.execCommand("copy");
-  alert("Comando copiado: "+value);
- }catch(e){
-  alert("Copia manualmente: "+value);
- }
- input.remove();
-}
-
-function filterCommands(query){
- const q=query.toLowerCase().trim();
- const holder=document.getElementById("commandResults");
- const entries=[...holder.querySelectorAll(".item")];
- let visible=0;
- entries.forEach(entry=>{
-  const match=entry.textContent.toLowerCase().includes(q);
-  entry.style.display=match?"":"none";
-  if(match)visible++;
- });
- document.getElementById("noCommands").classList.toggle("hidden",visible>0);
-}
-
-function setLanguage(lang){
- const names={es:"Español",en:"English",pt:"Português",fr:"Français",de:"Deutsch",it:"Italiano"};
- document.getElementById("languageMessage").textContent="Idioma seleccionado: "+names[lang]+". La traducción completa de todos los paneles se incorporará en una actualización posterior.";
-}
-
-window.addEventListener("beforeinstallprompt",event=>{
- event.preventDefault();
- deferredInstallPrompt=event;
- document.getElementById("installButton").style.display="inline-block";
-});
-
-async function installApp(){
- if(!deferredInstallPrompt){
-  alert("Si no aparece la instalación, abre el menú de tu navegador y selecciona 'Añadir a pantalla de inicio' o 'Instalar aplicación'.");
-  return;
- }
- deferredInstallPrompt.prompt();
- await deferredInstallPrompt.userChoice;
- deferredInstallPrompt=null;
- document.getElementById("installButton").style.display="none";
-}
-
-window.addEventListener("appinstalled",()=>{
- document.getElementById("installButton").style.display="none";
-});
-
-if("serviceWorker" in navigator){
- window.addEventListener("load",()=>{
-  navigator.serviceWorker.register("./sw.js").catch(error=>console.log("Service worker:",error));
- });
-}
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 </script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased selection:bg-dark-primary-container selection:text-dark-on-primary-container">
+  <div class="min-h-[1024px] flex flex-col bg-dark-surface pb-24" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
-</body>
-</html>
+    <!-- Responsive Header -->
+    <header class="sticky top-0 z-30 border-b border-dark-outline-variant bg-dark-surface-container-lowest/95 backdrop-blur-md">
+      <div class="max-w-[1200px] mx-auto px-page-margin lg:px-gutter-lg py-gutter-sm lg:py-gutter-md flex items-center justify-between gap-gutter-sm">
+        <button type="button" onclick="goHome()" class="flex items-center gap-gutter-sm text-left rounded-DEFAULT focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-primary">
+          <span class="inline-flex items-center justify-center w-9 h-9 lg:w-10 lg:h-10 rounded-md bg-dark-secondary-container text-dark-on-secondary-container border border-dark-outline-variant">
+            <span class="material-symbols-outlined text-title-md lg:text-headline-md">smart_toy</span>
+          </span>
+          <span class="flex flex-col">
+            <span class="font-display text-title-md tracking-wide text-dark-on-surface">KAI <span class="text-brand-red">BOT</span></span>
+            <span class="hidden sm:inline font-label text-label-sm text-dark-on-surface-variant">Panel oficial: KAI BOT</span>
+          </span>
+        </button>
+
+        <nav class="flex items-center gap-gutter-xs sm:gap-gutter-sm" aria-label="Navegación principal">
+          <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="hidden md:inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container-high border border-dark-outline-variant text-dark-tertiary font-label">
+            <span class="w-2 h-2 rounded-full bg-dark-tertiary" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm" class="text-label-sm">Panel disponible</span>
+          </span>
+
+          <button type="button" onclick="goHome()" class="inline-flex items-center gap-gutter-xs rounded-full bg-dark-surface-container-high border border-dark-outline-variant px-gutter-md py-gutter-xs sm:py-gutter-sm text-dark-on-surface font-label hover:border-dark-primary hover:text-dark-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">home</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">Inicio</span>
+          </button>
+
+          <button type="button" onclick="start()" class="hidden sm:inline-flex items-center gap-gutter-xs rounded-full bg-dark-primary px-gutter-md py-gutter-sm text-dark-on-primary font-label hover:bg-dark-primary-container hover:text-dark-on-primary-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">Abrir panel</span>
+          </button>
+
+          <a href="https://discord.gg/DVP4PcdxA" target="_blank" rel="noopener" aria-label="Unirse a Discord" class="inline-flex items-center gap-gutter-xs rounded-full bg-discord-surface border border-discord px-gutter-sm sm:px-gutter-md py-gutter-xs sm:py-gutter-sm text-discord-on-surface font-label hover:bg-discord transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">forum</span>
+            <span data-design-text-token="label-lg" class="hidden sm:inline text-label-lg">Discord</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- HOME / LANDING VIEW -->
+      <section id="home" class="relative overflow-hidden">
+        <div class="relative max-w-[1200px] mx-auto px-page-margin lg:px-gutter-lg py-gutter-lg lg:py-section">
+          <div class="relative rounded-lg lg:rounded-xl overflow-hidden border border-dark-outline-variant bg-dark-surface-container-low">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDtpyV27zQR_gKrieeGIlRkgns1i9eJfm4hNQdICnq4FvhCOh4yuJv2snzapIuc8pZ3RIdbk_9mSgXFZHIxGYvH1SrG3qmVmWwRBDIqcKWqUZyQalDhX0Cw5wvHxMRjpVdA5REJRovTgZgEN3EX-2Fwhqkj_cIpmyheb80ZEMETWYdHWiG3_DUyd3p8Ngx2gbMGWa_LkjKnx4PsTs-YHeoj8rkxwmyHVcC_3QnxS2ZN2RxAUAAmvLQ" alt="Sala virtual nocturna de entretenimiento para IMVU" class="absolute inset-0 w-full h-full object-cover opacity-35" data-stitch-original-src="e7e845ea41a25bae===../../images/kai_hero_lounge.jpg">
+            <div class="absolute inset-0 bg-gradient-to-b lg:bg-gradient-to-r from-dark-surface-dim via-dark-surface-dim/90 to-dark-surface-dim/70"></div>
+
+            <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg lg:gap-gutter-xl items-center p-gutter-lg lg:p-gutter-xl">
+              <div class="lg:col-span-7 flex flex-col items-center text-center lg:items-start lg:text-left gap-gutter-md lg:gap-gutter-lg">
+                <div class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-full bg-dark-secondary-container border border-dark-outline-variant text-dark-on-secondary-container">
+                  <span class="material-symbols-outlined text-label-lg" aria-hidden="true">verified</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Panel oficial: KAI BOT</span>
+                </div>
+
+                <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-dark-on-surface text-balance">
+                  Tu sala cobra vida con <span class="text-brand-red">KAI BOT</span>
+                </h1>
+
+                <p class="font-body text-body-md lg:text-body-lg text-dark-on-surface-variant max-w-prose text-pretty">
+                  Da la bienvenida automática a tus invitados, organiza rondas de juegos con un comando y mantén el orden de tu sala desde un panel claro, honesto y fácil de usar.
+                </p>
+
+                <div class="w-full lg:w-auto flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-sm sm:gap-gutter-md pt-gutter-xs">
+                  <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="start()" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-dark-primary px-gutter-xl py-gutter-sm sm:py-gutter-md text-dark-on-primary font-label transition-colors duration-state-change ease-state-change hover:bg-dark-primary-container hover:text-dark-on-primary-container">
+                    <span data-design-text-token="label-lg" class="text-label-lg">Explorar el panel</span>
+                    <span class="material-symbols-outlined text-label-lg" aria-hidden="true">arrow_forward</span>
+                  </button>
+
+                  <a href="https://www.imvu.com/next/av/kaixbot/" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-dark-surface-container-high border border-dark-outline-variant px-gutter-lg py-gutter-sm sm:py-gutter-md text-dark-on-surface font-label hover:border-dark-primary hover:text-dark-primary transition-colors duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-label-lg" aria-hidden="true">person_add</span>
+                    <span data-design-text-token="label-lg" class="text-label-lg">Agregar al bot en IMVU</span>
+                  </a>
+
+                  <button id="installButton" type="button" onclick="installApp()" class="hidden inline-flex items-center justify-center gap-gutter-sm rounded-full bg-dark-surface-container-high border border-dark-primary px-gutter-lg py-gutter-sm sm:py-gutter-md text-dark-primary font-label">
+                    <span class="material-symbols-outlined text-label-lg" aria-hidden="true">install_mobile</span>
+                    <span data-design-text-token="label-lg" class="text-label-lg">Instalar aplicación</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Mascot Guide Card on Hero -->
+              <div class="lg:col-span-5">
+                <article class="rounded-lg bg-dark-surface-container/95 border border-dark-outline-variant p-gutter-md lg:p-gutter-lg flex flex-col gap-gutter-md">
+                  <div class="flex items-center gap-gutter-md">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrBH7AQauPLn5Sg_SXOQSyHjIXbmr9v3GCB6BtGFh0Gc34ReyTgtXdH134ajg7kjEj-WD1qUlJdTtPIYTb2yk92K_rcYnenI7cyN5zF79YRzVZEsdlPMwO1OfFjgWEx7nVegnoWtIGNzlOVW6-PGOG2tadWxGkLJr6HOEiYuk3UuYid6FUeGx7vOekhEMDl_5CDe-KL24NyIvlQW58mATY6mU5ELGydc98zcNWCif80kmss" alt="Mascota oficial de KAI BOT" class="w-20 h-20 lg:w-24 lg:h-24 rounded-lg object-cover border border-dark-primary/50 shrink-0" data-stitch-original-src="39651808431d6537===../../images/kai_mascot.jpg">
+                    <div class="flex flex-col gap-gutter-xs">
+                      <span class="inline-flex items-center gap-gutter-xs self-start px-gutter-sm py-gutter-xs rounded-full bg-dark-secondary-container text-dark-on-secondary-container font-label text-label-sm">
+                        <span class="material-symbols-outlined text-label-sm" aria-hidden="true">auto_awesome</span>
+                        <span>Asistente KAI</span>
+                      </span>
+                      <h2 class="font-headline text-headline-md text-dark-on-surface">Hola, soy KAI</h2>
+                    </div>
+                  </div>
+                  <p class="font-body text-body-md text-dark-on-surface-variant text-pretty">
+                    Te acompañaré dentro del panel para explicarte paso a paso cómo funciona cada sección: desde la bienvenida y los juegos hasta las reglas y el estado del sistema.
+                  </p>
+                  <div class="grid grid-cols-3 gap-gutter-sm pt-gutter-xs border-t border-dark-outline-variant">
+                    <div class="flex flex-col gap-gutter-xs">
+                      <span class="font-headline text-headline-md text-dark-primary tabular-nums">9</span>
+                      <span class="font-label text-label-sm text-dark-on-surface-variant">Juegos</span>
+                    </div>
+                    <div class="flex flex-col gap-gutter-xs">
+                      <span class="font-headline text-headline-md text-dark-primary tabular-nums">13</span>
+                      <span class="font-label text-label-sm text-dark-on-surface-variant">Secciones</span>
+                    </div>
+                    <div class="flex flex-col gap-gutter-xs">
+                      <span class="font-headline text-headline-md text-dark-tertiary">IMVU</span>
+                      <span class="font-label text-label-sm text-dark-on-surface-variant">Plataforma</span>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+
+          <!-- Trust & Overview Highlights -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md lg:gap-gutter-lg mt-gutter-lg lg:mt-gutter-xl items-stretch">
+            <article class="rounded-lg bg-dark-surface-container border border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-sm h-full">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-dark-secondary-container text-dark-on-secondary-container">
+                <span class="material-symbols-outlined" aria-hidden="true">waving_hand</span>
+              </span>
+              <h3 class="font-title text-title-md text-dark-on-surface">Bienvenida automática</h3>
+              <p class="font-body text-body-md text-dark-on-surface-variant text-pretty">Prepara tu sala para recibir a cada visitante con mensajes claros y buen ambiente.</p>
+            </article>
+
+            <article class="rounded-lg bg-dark-surface-container border border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-sm h-full">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-dark-secondary-container text-dark-on-secondary-container">
+                <span class="material-symbols-outlined" aria-hidden="true">sports_esports</span>
+              </span>
+              <h3 class="font-title text-title-md text-dark-on-surface">Catálogo de juegos</h3>
+              <p class="font-body text-body-md text-dark-on-surface-variant text-pretty">Botella, trivia, adivinanzas, dados y más comandos listos para copiar en un clic.</p>
+            </article>
+
+            <article class="rounded-lg bg-dark-surface-container border border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-sm h-full">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-dark-secondary-container text-dark-on-secondary-container">
+                <span class="material-symbols-outlined" aria-hidden="true">verified_user</span>
+              </span>
+              <h3 class="font-title text-title-md text-dark-on-surface">Información transparente</h3>
+              <p class="font-body text-body-md text-dark-on-surface-variant text-pretty">Sin resultados inventados: te mostramos qué está listo en la web y qué requiere integrar el bot.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- DASHBOARD & PANEL WORKSPACE -->
+      <section id="workspace" class="hidden max-w-[1200px] mx-auto px-page-margin lg:px-gutter-lg py-gutter-lg lg:py-gutter-xl">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+          <!-- Desktop Left Navigation Rail -->
+          <aside class="hidden lg:flex lg:col-span-3 rounded-lg bg-dark-surface-container border border-dark-outline-variant p-gutter-md flex-col gap-gutter-xs sticky top-24">
+            <div class="px-gutter-sm py-gutter-xs mb-gutter-xs border-b border-dark-outline-variant flex items-center justify-between">
+              <span class="font-label text-label-sm uppercase tracking-wider text-dark-on-surface-variant">Secciones</span>
+              <button type="button" onclick="backToMenu()" class="font-label text-label-sm text-dark-primary hover:underline">Ver todas</button>
+            </div>
+            <div id="sidebarNav" class="flex flex-col gap-gutter-xs"></div>
+          </aside>
+
+          <!-- Main Content Area -->
+          <div class="lg:col-span-9 flex flex-col gap-gutter-lg">
+
+            <!-- Persistent Mascot Guide Banner -->
+            <article class="rounded-lg bg-dark-surface-container-high border border-dark-primary/40 p-gutter-md lg:p-gutter-lg flex items-start sm:items-center gap-gutter-md lg:gap-gutter-lg">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBH7AQauPLn5Sg_SXOQSyHjIXbmr9v3GCB6BtGFh0Gc34ReyTgtXdH134ajg7kjEj-WD1qUlJdTtPIYTb2yk92K_rcYnenI7cyN5zF79YRzVZEsdlPMwO1OfFjgWEx7nVegnoWtIGNzlOVW6-PGOG2tadWxGkLJr6HOEiYuk3UuYid6FUeGx7vOekhEMDl_5CDe-KL24NyIvlQW58mATY6mU5ELGydc98zcNWCif80kmss" alt="Mascota KAI explicando la sección" class="w-16 h-16 lg:w-20 lg:h-20 rounded-lg object-cover border border-dark-primary/60 shrink-0" data-stitch-original-src="39651808431d6537===../../images/kai_mascot.jpg">
+              <div class="flex flex-col gap-gutter-xs flex-1">
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-dark-secondary-container text-dark-on-secondary-container font-label text-label-sm">
+                    <span class="material-symbols-outlined text-label-sm" aria-hidden="true">smart_toy</span>
+                    <span>Guía de KAI</span>
+                  </span>
+                  <span id="mascotTopic" class="font-label text-label-sm text-dark-primary">Panel general</span>
+                </div>
+                <p id="mascotSpeech" class="font-body text-body-md text-dark-on-surface text-pretty">
+                  ¡Bienvenido al panel de KAI BOT! Selecciona cualquier tarjeta o sección y te explicaré exactamente para qué sirve.
+                </p>
+              </div>
+            </article>
+
+            <!-- Responsive Grid of 13 Vector-Icon Tiles (Zero Emojis) -->
+            <div id="dashboardGridView" class="flex flex-col gap-gutter-md">
+              <div>
+                <h2 class="font-headline text-headline-md lg:text-headline-lg text-dark-on-surface">Panel de funciones</h2>
+                <p class="font-body text-body-md text-dark-on-surface-variant">Elige una categoría para ver sus detalles, comandos y consejos.</p>
+              </div>
+              <div id="tileGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-gutter-sm sm:gap-gutter-md items-stretch"></div>
+            </div>
+
+            <!-- Active Section Detail View -->
+            <div id="panelDetailView" class="hidden rounded-lg bg-dark-surface-container border border-dark-outline-variant p-gutter-md sm:p-gutter-xl flex flex-col gap-gutter-lg">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-md border-b border-dark-outline-variant pb-gutter-md">
+                <button type="button" onclick="backToMenu()" class="inline-flex items-center gap-gutter-xs rounded-full bg-dark-surface-container-high border border-dark-outline-variant px-gutter-md py-gutter-xs text-dark-on-surface font-label text-label-sm sm:text-label-lg hover:border-dark-primary hover:text-dark-primary transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-label-lg" aria-hidden="true">arrow_back</span>
+                  <span>Volver al panel</span>
+                </button>
+                <span id="panelCategoryBadge" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-dark-secondary-container text-dark-on-secondary-container font-label text-label-sm"></span>
+              </div>
+              <div id="panelContent" class="flex flex-col gap-gutter-md"></div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Non-blocking Toast Notification -->
+    <div id="toast" role="status" aria-live="polite" class="hidden fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:bottom-6 z-50 inline-flex items-center justify-center gap-gutter-sm rounded-full bg-dark-surface-container-highest border border-dark-primary px-gutter-lg py-gutter-sm text-dark-on-surface font-label text-label-sm sm:text-label-lg">
+      <span class="material-symbols-outlined text-dark-tertiary" aria-hidden="true">check_circle</span>
+      <span id="toastText">Comando copiado</span>
+    </div>
+
+    <footer class="border-t border-dark-outline-variant bg-dark-surface-container-lowest">
+      <div class="max-w-[1200px] mx-auto px-page-margin lg:px-gutter-lg py-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md text-center sm:text-left">
+        <span class="font-body text-body-md text-dark-on-surface-variant">Panel oficial: KAI BOT · Entretenimiento para IMVU</span>
+        <div class="flex items-center gap-gutter-md">
+          <a href="https://www.imvu.com/next/av/kaixbot/" target="_blank" rel="noopener" class="font-label text-label-sm text-dark-primary hover:underline">Perfil en IMVU</a>
+          <a href="https://discord.gg/DVP4PcdxA" target="_blank" rel="noopener" class="font-label text-label-sm text-dark-primary hover:underline">Comunidad Discord</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const botProfile = "https://www.imvu.com/next/av/kaixbot/";
+    const discord = "https://discord.gg/DVP4PcdxA";
+    let deferredInstallPrompt = null;
+    let activeSection = null;
+    let toastTimer = null;
+
+    const sectionsMeta = [
+      { id: "welcome", label: "Bienvenida", icon: "waving_hand", tip: "Aquí agregas a KAI BOT como amigo en IMVU y preparas el enlace o código de tu sala para conectarlo." },
+      { id: "games", label: "Juegos", icon: "sports_esports", tip: "Descubre los 9 juegos disponibles para animar tu sala. Pulsa 'Copiar' en cualquier comando para usarlo en el chat." },
+      { id: "commands", label: "Comandos", icon: "terminal", tip: "Usa el buscador para encontrar rápidamente comandos generales y de utilidad sin memorizarlos." },
+      { id: "language", label: "Idioma", icon: "language", tip: "Elige tu idioma preferido para la interfaz. La traducción completa llegará en próximas actualizaciones." },
+      { id: "status", label: "Estado", icon: "sensors", tip: "Consulta con total transparencia qué partes del panel web están activas y qué depende de la integración en IMVU." },
+      { id: "help", label: "Ayuda", icon: "help", tip: "¿Tienes dudas? Aquí tienes los tres pasos clave y el acceso directo a nuestro servidor de Discord." },
+      { id: "news", label: "Novedades", icon: "campaign", tip: "Entérate de las mejoras recientes del panel, nuevos juegos y herramientas añadidas a KAI BOT." },
+      { id: "notifications", label: "Notificaciones", icon: "notifications", tip: "Revisa los avisos informativos del sistema y consejos útiles para sacarle partido al panel." },
+      { id: "guide", label: "Guía rápida", icon: "menu_book", tip: "Sigue estos 4 pasos sencillos para conocer el panel, agregar el bot y empezar a jugar en tu sala." },
+      { id: "ranking", label: "Ranking", icon: "emoji_events", tip: "Aquí aparecerán las puntuaciones reales de los jugadores cuando el sistema de ranking esté conectado." },
+      { id: "rules", label: "Reglas", icon: "gavel", tip: "Normas básicas de convivencia para mantener un ambiente divertido y respetuoso en toda la sala." },
+      { id: "faq", label: "Preguntas frecuentes", icon: "forum", tip: "Respuestas directas sobre cómo funciona el panel web, compatibilidad móvil e integración con IMVU." },
+      { id: "profile", label: "Perfil del bot", icon: "smart_toy", tip: "Ficha oficial de KAI BOT con su plataforma, especialidad y enlaces verificados de IMVU y Discord." }
+    ];
+
+    function gameCard(command, name, description, iconName) {
+      return `
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="command-item rounded-md bg-dark-surface-container-low border border-dark-outline-variant p-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md hover:border-dark-primary transition-colors duration-state-change ease-state-change">
+          <div class="flex items-start gap-gutter-md">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-dark-secondary-container text-dark-on-secondary-container shrink-0">
+              <span class="material-symbols-outlined" aria-hidden="true">${iconName}</span>
+            </span>
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-sm flex-wrap">
+                <code class="font-code text-code-md text-dark-primary">${command}</code>
+                <span class="font-title text-title-md text-dark-on-surface">${name}</span>
+              </div>
+              <p class="font-body text-body-md text-dark-on-surface-variant">${description}</p>
+            </div>
+          </div>
+          <button type="button" onclick="copyText('${command}')" class="self-start sm:self-center inline-flex items-center gap-gutter-xs rounded-full bg-dark-surface-container-high border border-dark-outline-variant px-gutter-md py-gutter-xs text-dark-on-surface font-label text-label-sm hover:border-dark-primary hover:text-dark-primary shrink-0">
+            <span class="material-symbols-outlined text-label-sm" aria-hidden="true">content_copy</span>
+            <span>Copiar</span>
+          </button>
+        </article>
+      `;
+    }
+
+    const gamesHTML =
+      gameCard("!botella", "Juego de la botella", "Inicia una ronda de preguntas y retos divertidos y apropiados para la sala.", "liquor") +
+      gameCard("!trivia", "Trivia", "Pon a prueba tus conocimientos con preguntas generales.", "quiz") +
+      gameCard("!adivinanza", "Adivinanzas", "Resuelve acertijos y descubre la respuesta.", "psychology") +
+      gameCard("!dados", "Dados", "Juega una ronda de dados y prueba tu suerte.", "casino") +
+      gameCard("!quien", "¿Quién?", "Elige al azar a un participante para situaciones divertidas y chismosas.", "group") +
+      gameCard("!numero", "Número", "Participa en el juego de números.", "pin") +
+      gameCard("!suerte", "Suerte", "Descubre qué tan afortunado eres en esta ronda.", "auto_awesome") +
+      gameCard("!ranking", "Ranking", "Consulta la clasificación cuando esté conectada.", "leaderboard") +
+      gameCard("!emoji", "Emoji", "Acepta desafíos y adivina usando emojis.", "mood");
+
+    const commandsHTML = gameCard("!help", "Ayuda", "Muestra la lista de comandos generales disponibles.", "help");
+
+    const panels = {
+      welcome: `
+        <div class="flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-md sm:text-headline-lg text-dark-on-surface">Bienvenida</h2>
+          <p class="font-body text-body-md sm:text-body-lg text-dark-on-surface-variant">Prepara tu sala para la diversión con KAI BOT.</p>
+          <div>
+            <a href="${botProfile}" target="_blank" rel="noopener" class="inline-flex items-center gap-gutter-sm rounded-full bg-dark-primary px-gutter-lg py-gutter-sm text-dark-on-primary font-label text-label-lg hover:bg-dark-primary-container hover:text-dark-on-primary-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-label-lg" aria-hidden="true">person_add</span>
+              <span>Agregar como amigo al bot</span>
+            </a>
+          </div>
+          <div class="rounded-md bg-dark-surface-container-low border border-dark-outline-variant p-gutter-md sm:p-gutter-lg flex flex-col gap-gutter-sm mt-gutter-sm">
+            <h3 class="font-title text-title-md text-dark-on-surface">Conecta tu sala</h3>
+            <p class="font-body text-body-md text-dark-on-surface-variant">Para usar el bot, añádelo a tu sala.</p>
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-sm">
+              <input id="roomInput" type="text" placeholder="Pega el código o enlace de tu sala de IMVU" class="flex-1 rounded-DEFAULT bg-dark-surface-container-lowest border border-dark-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-dark-on-surface placeholder:text-dark-outline focus:border-dark-primary focus:ring-1 focus:ring-dark-primary">
+              <button type="button" onclick="checkRoom()" class="rounded-full bg-dark-primary px-gutter-lg py-gutter-sm text-dark-on-primary font-label text-label-lg hover:bg-dark-primary-container hover:text-dark-on-primary-container">Entrar</button>
+            </div>
+            <p id="roomMessage" class="font-label text-label-sm text-dark-on-surface-variant">Introduce el código o enlace de tu sala.</p>
+            <p class="font-label text-label-sm text-dark-outline">La conexión real requiere integrar el sistema del bot. Este formulario todavía no conecta automáticamente con IMVU.</p>
+          </div>
+        </div>
+      `,
+      games: `
+        <div class="flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-md sm:text-headline-lg text-dark-on-surface">Juegos disponibles</h2>
+          <p class="font-body text-body-md text-dark-on-surface-variant">Consulta los juegos y copia sus comandos para usarlos en la sala.</p>
+          <div class="flex flex-col gap-gutter-sm">${gamesHTML}</div>
+          <p class="font-label text-label-sm text-dark-outline">Los comandos se ejecutarán desde el bot cuando esté integrado en IMVU.</p>
+        </div>
+      `,
+      commands: `
+        <div class="flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-md sm:text-headline-lg text-dark-on-surface">Comandos generales</h2>
+          <p class="font-body text-body-md text-dark-on-surface-variant">Busca un comando por su nombre o descripción.</p>
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined absolute left-gutter-md text-dark-outline" aria-hidden="true">search</span>
+            <input id="commandSearch" type="search" placeholder="Buscar comando..." oninput="filterCommands(this.value)" class="w-full rounded-full bg-dark-surface-container-lowest border border-dark-outline-variant pl-11 pr-gutter-md py-gutter-sm font-body text-body-md text-dark-on-surface placeholder:text-dark-outline focus:border-dark-primary focus:ring-1 focus:ring-dark-primary">
+          </div>
+          <div id="commandResults" class="flex flex-col gap-gutter-sm">${commandsHTML}</div>
+          <p id="noCommands" class="hidden font-body text-body-md text-dark-on-surface-variant">No se encontraron comandos.</p>
+        </div>
+      `,
+      language: `
+        <div class="flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-md sm:text-headline-lg text-dark-on-surface">Idioma</h2>
+          <p class="font-body text-body-md text-dark-on-surface-variant">Selecciona el idioma de la interfaz.</p>
+          <select id="languageSelect" onchange="setLanguage(this.value)" class="w-full max-w-sm rounded-DEFAULT bg-dark-surface-container-lowest border border-dark-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-dark-on-surface focus:border-dark-primary focus:ring-1 focus:ring-dark-primary">
+            <option value="es">Español</option>
+            <option value="en">English</option>
+            <option value="pt">Português</option>
+            <option value="fr">Français</option>
+            <option value="de">Deutsch</option>
+            <option value="it">Italiano</option>
+          </select>
+          <p id="languageMessage" class="font-label text-label-sm text-dark-on-surface-variant">Idioma seleccionado: Español.</p>
+        </div>
+      `,
+      status: `
+        <div class="flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-md sm:text-headline-lg text-dark-on-surface">Estado del sistema</h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+            <div class="rounded-md bg-dark-surface-container-low border border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-dark-tertiary">Disponible</span>
+              <strong class="font-title text-title-md text-dark-on-surface">Panel web</strong>
+              <p class="font-body text-body-md text-dark-on-surface-variant">Navegación y consulta de funciones activas.</p>
+            </div>
+            <div class="rounded-md bg-dark-surface-container-low border border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-dark-primary">En progreso</span>
+              <strong class="font-title text-title-md text-dark-on-surface">Bot de IMVU</strong>
+              <p class="font-body text-body-md text-dark-on-surface-variant">Pendiente de integración.</p>
+            </div>
+            <div class="rounded-md bg-dark-surface-container-low border border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-dark-on-surface-variant">Preparado</span>
+              <strong class="font-title text-title-md text-dark-on-surface">Juegos</strong>
+              <p class="font-body text-body-md text-dark-on-surface-variant">Secciones informativas listas; ejecución al conectar el bot.</p>
+            </div>
+          </div>
+          <p class="font-label text-label-sm text-dark-outline">El estado mostrado no es una conexión en tiempo real.</p>
+        </div>
+      `,
+      help: `
+        <div class="flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-md sm:text-headline-lg text-dark-on-surface">Ayuda</h2>
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="rounded-md bg-dark-surface-container-low border border-dark-outline-variant p-gutter-md">
+              <strong class="font-title text-title-md text-dark-on-surface">1. Revisa la guía rápida</strong>
+              <p class="font-body text-body-md text-dark-on-surface-variant">Consulta los pasos para comenzar.</p>
+            </div>
+            <div class="rounded-md bg-dark-surface-container-low border border-dark-outline-variant p-gutter-md">
+              <strong class="font-title text-title-md text-dark-on-surface">2. Consulta los comandos</strong>
+              <p class="font-body text-body-md text-dark-on-surface-variant">Encuentra los comandos generales y de juegos.</p>
+            </div>
+            <div class="rounded-md bg-dark-surface-container-low border border-dark-outline-variant p-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+              <div>
+                <strong class="font-title text-title-md text-dark-on-surface">3. Comunidad en Discord</strong>
+                <p class="font-body text-body-md text-dark-on-surface-variant">Recibe soporte directo y novedades del bot.</p>
+              </div>
+              <a href="${discord}" target="_blank" rel="noopener" class="self-start sm:self-center rounded-full bg-discord-surface border border-discord px-gutter-md py-gutter-xs text-discord-on-surface font-label text-label-sm hover:bg-discord">Unirse a Discord</a>
+            </div>
+          </div>
+        </div>
+      `,
+      news: `
+        <div class="flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-md sm:text-headline-lg text-dark-on-surface">Novedades</h2>
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="rounded-md bg-dark-surface-container-low border border-dark-outline-variant p-gutter-md">
+              <strong class="font-title text-title-md text-dark-on-surface">Mascota guía KAI</strong>
+              <p class="font-body text-body-md text-dark-on-surface-variant">Ahora la mascota te acompaña y explica cada función del panel.</p>
+            </div>
+            <div class="rounded-md bg-dark-surface-container-low border border-dark-outline-variant p-gutter-md">
+              <strong class="font-title text-title-md text-dark-on-surface">Iconos vectoriales por categoría</strong>
+              <p class="font-body text-body-md text-dark-on-surface-variant">Panel renovado sin emojis, con iconos claros y diseño más legible.</p>
+            </div>
+            <div class="rounded-md bg-dark-surface-container-low border border-dark-outline-variant p-gutter-md">
+              <strong class="font-title text-title-md text-dark-on-surface">Nuevas herramientas</strong>
+              <p class="font-body text-body-md text-dark-on-surface-variant">Buscador de comandos, notificaciones e instalación como aplicación.</p>
+            </div>
+          </div>
+        </div>
+      `,
+      notifications: `
+        <div class="flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-md sm:text-headline-lg text-dark-on-surface">Centro de notificaciones</h2>
+          <p class="font-body text-body-md text-dark-on-surface-variant">Aquí aparecerán los avisos y novedades del panel.</p>
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="rounded-md bg-dark-surface-container-low border border-dark-outline-variant p-gutter-md flex items-start gap-gutter-md">
+              <span class="material-symbols-outlined text-dark-primary" aria-hidden="true">waving_hand</span>
+              <div>
+                <strong class="font-title text-title-md text-dark-on-surface">Bienvenido a KAI BOT</strong>
+                <p class="font-body text-body-md text-dark-on-surface-variant">Ya puedes explorar las secciones del panel.</p>
+                <span class="font-label text-label-sm text-dark-outline">Aviso del sistema</span>
+              </div>
+            </div>
+            <div class="rounded-md bg-dark-surface-container-low border border-dark-outline-variant p-gutter-md flex items-start gap-gutter-md">
+              <span class="material-symbols-outlined text-dark-primary" aria-hidden="true">sports_esports</span>
+              <div>
+                <strong class="font-title text-title-md text-dark-on-surface">Juegos disponibles</strong>
+                <p class="font-body text-body-md text-dark-on-surface-variant">Consulta la sección Juegos para conocer los comandos.</p>
+                <span class="font-label text-label-sm text-dark-outline">Información</span>
+              </div>
+            </div>
+            <div class="rounded-md bg-dark-surface-container-low border border-dark-outline-variant p-gutter-md flex items-start gap-gutter-md">
+              <span class="material-symbols-outlined text-dark-primary" aria-hidden="true">install_mobile</span>
+              <div>
+                <strong class="font-title text-title-md text-dark-on-surface">Instala KAI BOT</strong>
+                <p class="font-body text-body-md text-dark-on-surface-variant">Si tu navegador ofrece la instalación, puedes añadirlo a la pantalla de inicio.</p>
+                <span class="font-label text-label-sm text-dark-outline">Consejo</span>
+              </div>
+            </div>
+          </div>
+          <p class="font-label text-label-sm text-dark-outline">Estos son avisos informativos de la página. No son mensajes en tiempo real enviados por el bot.</p>
+        </div>
+      `,
+      guide: `
+        <div class="flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-md sm:text-headline-lg text-dark-on-surface">Guía rápida</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <div class="rounded-md bg-dark-surface-container-low border border-dark-outline-variant p-gutter-md">
+              <strong class="font-title text-title-md text-dark-primary">Paso 1 · Conoce el panel</strong>
+              <p class="font-body text-body-md text-dark-on-surface-variant">Entra en Explorar el panel y selecciona una sección.</p>
+            </div>
+            <div class="rounded-md bg-dark-surface-container-low border border-dark-outline-variant p-gutter-md">
+              <strong class="font-title text-title-md text-dark-primary">Paso 2 · Agrega el bot</strong>
+              <p class="font-body text-body-md text-dark-on-surface-variant">Abre Bienvenida y pulsa Agregar como amigo al bot.</p>
+            </div>
+            <div class="rounded-md bg-dark-surface-container-low border border-dark-outline-variant p-gutter-md">
+              <strong class="font-title text-title-md text-dark-primary">Paso 3 · Añade tu sala</strong>
+              <p class="font-body text-body-md text-dark-on-surface-variant">Introduce el código o enlace de tu sala.</p>
+            </div>
+            <div class="rounded-md bg-dark-surface-container-low border border-dark-outline-variant p-gutter-md">
+              <strong class="font-title text-title-md text-dark-primary">Paso 4 · Consulta los juegos</strong>
+              <p class="font-body text-body-md text-dark-on-surface-variant">Revisa los comandos en la sección Juegos.</p>
+            </div>
+          </div>
+          <p class="font-label text-label-sm text-dark-outline">La ejecución de comandos requiere integrar el bot real.</p>
+        </div>
+      `,
+      ranking: `
+        <div class="flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-md sm:text-headline-lg text-dark-on-surface">Ranking</h2>
+          <div class="rounded-md bg-dark-surface-container-low border border-dark-outline-variant p-gutter-lg flex items-center gap-gutter-md">
+            <span class="material-symbols-outlined text-headline-lg text-dark-primary" aria-hidden="true">emoji_events</span>
+            <div>
+              <strong class="font-title text-title-md text-dark-on-surface">Clasificación en preparación</strong>
+              <p class="font-body text-body-md text-dark-on-surface-variant">El ranking estará disponible cuando se conecte el sistema de puntuaciones.</p>
+            </div>
+          </div>
+          <p class="font-label text-label-sm text-dark-outline">Todavía no hay puntuaciones reales. No se muestran resultados inventados.</p>
+        </div>
+      `,
+      rules: `
+        <div class="flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-md sm:text-headline-lg text-dark-on-surface">Reglas de la sala</h2>
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="rounded-md bg-dark-surface-container-low border border-dark-outline-variant p-gutter-md font-body text-body-md text-dark-on-surface">1. Respeta a todos los participantes.</div>
+            <div class="rounded-md bg-dark-surface-container-low border border-dark-outline-variant p-gutter-md font-body text-body-md text-dark-on-surface">2. Evita insultos y provocaciones.</div>
+            <div class="rounded-md bg-dark-surface-container-low border border-dark-outline-variant p-gutter-md font-body text-body-md text-dark-on-surface">3. No hagas spam de mensajes.</div>
+            <div class="rounded-md bg-dark-surface-container-low border border-dark-outline-variant p-gutter-md font-body text-body-md text-dark-on-surface">4. Respeta las decisiones de moderación.</div>
+            <div class="rounded-md bg-dark-surface-container-low border border-dark-outline-variant p-gutter-md font-body text-body-md text-dark-on-surface">5. Diviértete sin incomodar a los demás.</div>
+          </div>
+        </div>
+      `,
+      faq: `
+        <div class="flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-md sm:text-headline-lg text-dark-on-surface">Preguntas frecuentes</h2>
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="rounded-md bg-dark-surface-container-low border border-dark-outline-variant p-gutter-md">
+              <strong class="font-title text-title-md text-dark-on-surface">¿KAI BOT ya está conectado?</strong>
+              <p class="font-body text-body-md text-dark-on-surface-variant">La página está publicada; el bot necesita su propia integración.</p>
+            </div>
+            <div class="rounded-md bg-dark-surface-container-low border border-dark-outline-variant p-gutter-md">
+              <strong class="font-title text-title-md text-dark-on-surface">¿Puedo usar el panel desde el celular?</strong>
+              <p class="font-body text-body-md text-dark-on-surface-variant">Sí, está diseñado para adaptarse a móviles y escritorio.</p>
+            </div>
+            <div class="rounded-md bg-dark-surface-container-low border border-dark-outline-variant p-gutter-md">
+              <strong class="font-title text-title-md text-dark-on-surface">¿Los juegos funcionan desde esta página?</strong>
+              <p class="font-body text-body-md text-dark-on-surface-variant">No. Los comandos se ejecutarán desde el bot integrado en IMVU.</p>
+            </div>
+            <div class="rounded-md bg-dark-surface-container-low border border-dark-outline-variant p-gutter-md">
+              <strong class="font-title text-title-md text-dark-on-surface">¿Dónde encuentro Discord?</strong>
+              <p class="font-body text-body-md text-dark-on-surface-variant">En el botón Discord de la barra superior o en Ayuda.</p>
+            </div>
+          </div>
+        </div>
+      `,
+      profile: `
+        <div class="flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-md sm:text-headline-lg text-dark-on-surface">Perfil del bot</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <div class="rounded-md bg-dark-surface-container-low border border-dark-outline-variant p-gutter-md">
+              <span class="font-label text-label-sm text-dark-on-surface-variant">Nombre</span>
+              <p class="font-title text-title-md text-dark-on-surface">KAI BOT</p>
+            </div>
+            <div class="rounded-md bg-dark-surface-container-low border border-dark-outline-variant p-gutter-md">
+              <span class="font-label text-label-sm text-dark-on-surface-variant">Plataforma</span>
+              <p class="font-title text-title-md text-dark-on-surface">IMVU</p>
+            </div>
+            <div class="rounded-md bg-dark-surface-container-low border border-dark-outline-variant p-gutter-md sm:col-span-2">
+              <span class="font-label text-label-sm text-dark-on-surface-variant">Especialidad</span>
+              <p class="font-title text-title-md text-dark-on-surface">Bienvenida, juegos y entretenimiento para salas sociales.</p>
+            </div>
+            <div class="rounded-md bg-dark-surface-container-low border border-dark-outline-variant p-gutter-md">
+              <span class="font-label text-label-sm text-dark-on-surface-variant">Perfil oficial</span>
+              <p class="pt-gutter-xs"><a href="${botProfile}" target="_blank" rel="noopener" class="font-label text-label-lg text-dark-primary hover:underline">Visitar perfil de KAI BOT</a></p>
+            </div>
+            <div class="rounded-md bg-dark-surface-container-low border border-dark-outline-variant p-gutter-md">
+              <span class="font-label text-label-sm text-dark-on-surface-variant">Comunidad</span>
+              <p class="pt-gutter-xs"><a href="${discord}" target="_blank" rel="noopener" class="font-label text-label-lg text-dark-primary hover:underline">Unirse a Discord</a></p>
+            </div>
+          </div>
+        </div>
+      `
+    };
+
+    function renderNavigation() {
+      const sidebar = document.getElementById("sidebarNav");
+      const grid = document.getElementById("tileGrid");
+      sidebar.innerHTML = sectionsMeta.map(item => `
+        <button type="button" data-nav-id="${item.id}" onclick="openPanel('${item.id}')" onmouseenter="previewTip('${item.id}')" class="w-full flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded-DEFAULT text-left font-label text-label-lg transition-colors duration-state-change ${activeSection === item.id ? 'bg-dark-secondary-container text-dark-on-secondary-container' : 'text-dark-on-surface-variant hover:bg-dark-surface-container-high hover:text-dark-on-surface'}">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">${item.icon}</span>
+          <span>${item.label}</span>
+        </button>
+      `).join("");
+
+      grid.innerHTML = sectionsMeta.map(item => `
+        <button
+          type="button"
+          data-component-id="card-interactive-2"
+          data-component-type="card"
+          data-component-variant="interactive"
+          onclick="openPanel('${item.id}')"
+          onmouseenter="previewTip('${item.id}')"
+          class="rounded-lg bg-dark-surface-container border border-dark-outline-variant p-gutter-md sm:p-gutter-lg flex flex-col items-center text-center sm:items-start sm:text-left gap-gutter-sm h-full transition-colors duration-state-change ease-state-change hover:bg-dark-surface-container-high hover:border-dark-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-primary"
+        >
+          <span class="inline-flex items-center justify-center w-11 h-11 rounded-md bg-dark-secondary-container text-dark-on-secondary-container">
+            <span class="material-symbols-outlined" aria-hidden="true">${item.icon}</span>
+          </span>
+          <span data-design-text-token="title-md" class="font-title text-label-lg sm:text-title-md text-dark-on-surface">${item.label}</span>
+          <span data-design-text-token="body-md" class="hidden sm:inline font-body text-body-md text-dark-on-surface-variant text-pretty">${item.tip}</span>
+        </button>
+      `).join("");
+    }
+
+    function previewTip(id) {
+      const meta = sectionsMeta.find(s => s.id === id);
+      if (!meta || activeSection) return;
+      document.getElementById("mascotTopic").textContent = meta.label;
+      document.getElementById("mascotSpeech").textContent = meta.tip;
+    }
+
+    function start() {
+      document.getElementById("home").classList.add("hidden");
+      document.getElementById("workspace").classList.remove("hidden");
+      backToMenu();
+      window.scrollTo(0, 0);
+    }
+
+    function goHome() {
+      activeSection = null;
+      document.getElementById("home").classList.remove("hidden");
+      document.getElementById("workspace").classList.add("hidden");
+      window.scrollTo(0, 0);
+    }
+
+    function openPanel(id) {
+      activeSection = id;
+      const meta = sectionsMeta.find(s => s.id === id);
+      document.getElementById("dashboardGridView").classList.add("hidden");
+      document.getElementById("panelDetailView").classList.remove("hidden");
+      document.getElementById("panelContent").innerHTML = panels[id] || "";
+      if (meta) {
+        document.getElementById("mascotTopic").textContent = meta.label;
+        document.getElementById("mascotSpeech").textContent = meta.tip;
+        document.getElementById("panelCategoryBadge").innerHTML = `<span class="material-symbols-outlined text-label-sm" aria-hidden="true">${meta.icon}</span><span>${meta.label}</span>`;
+      }
+      renderNavigation();
+      window.scrollTo(0, 0);
+    }
+
+    function backToMenu() {
+      activeSection = null;
+      document.getElementById("panelDetailView").classList.add("hidden");
+      document.getElementById("dashboardGridView").classList.remove("hidden");
+      document.getElementById("mascotTopic").textContent = "Panel general";
+      document.getElementById("mascotSpeech").textContent = "¡Bienvenido al panel de KAI BOT! Selecciona cualquier tarjeta o sección y te explicaré exactamente para qué sirve.";
+      renderNavigation();
+    }
+
+    function checkRoom() {
+      const value = document.getElementById("roomInput").value.trim();
+      const message = document.getElementById("roomMessage");
+      if (!value) {
+        message.textContent = "Escribe el código o enlace de tu sala.";
+        return;
+      }
+      if (value.length < 4) {
+        message.textContent = "El código parece demasiado corto. Revísalo.";
+        return;
+      }
+      message.textContent = "Formato recibido. La conexión real estará disponible cuando se integre el bot.";
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      document.getElementById("toastText").textContent = msg;
+      toast.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add("hidden"), 2500);
+    }
+
+    function copyText(value) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(value).then(() => showToast("Comando copiado: " + value)).catch(() => fallbackCopy(value));
+      } else {
+        fallbackCopy(value);
+      }
+    }
+
+    function fallbackCopy(value) {
+      const input = document.createElement("textarea");
+      input.value = value;
+      document.body.appendChild(input);
+      input.select();
+      try {
+        document.execCommand("copy");
+        showToast("Comando copiado: " + value);
+      } catch (e) {
+        showToast("Copia manualmente: " + value);
+      }
+      input.remove();
+    }
+
+    function filterCommands(query) {
+      const q = query.toLowerCase().trim();
+      const holder = document.getElementById("commandResults");
+      const entries = [...holder.querySelectorAll(".command-item")];
+      let visible = 0;
+      entries.forEach(entry => {
+        const match = entry.textContent.toLowerCase().includes(q);
+        entry.style.display = match ? "" : "none";
+        if (match) visible++;
+      });
+      document.getElementById("noCommands").classList.toggle("hidden", visible > 0);
+    }
+
+    function setLanguage(lang) {
+      const names = { es: "Español", en: "English", pt: "Português", fr: "Français", de: "Deutsch", it: "Italiano" };
+      document.getElementById("languageMessage").textContent = "Idioma seleccionado: " + names[lang] + ". La traducción completa de todos los paneles se incorporará en una actualización posterior.";
+    }
+
+    window.addEventListener("beforeinstallprompt", event => {
+      event.preventDefault();
+      deferredInstallPrompt = event;
+      document.getElementById("installButton").classList.remove("hidden");
+    });
+
+    async function installApp() {
+      if (!deferredInstallPrompt) {
+        showToast("Abre el menú del navegador y elige 'Instalar aplicación'.");
+        return;
+      }
+      deferredInstallPrompt.prompt();
+      await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      document.getElementById("installButton").classList.add("hidden");
+    }
+
+    renderNavigation();
+  </script>
+
+
+</body></html>
