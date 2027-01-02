@@ -8,6 +8,16 @@ let sesion = null, salas = [], uid;
 const original = window.applyAuthState;
 localStorage.removeItem(AUTH_STORAGE_KEY); // borra el acceso de prueba
 
+// Animación al abrir y cerrar: lo anterior se va y lo nuevo entra
+let animando = false;
+const conAnim = (f) => (...args) => {
+  if (animando || !document.startViewTransition) return f(...args);
+  document.startViewTransition(() => {
+    animando = true;
+    try { f(...args); } finally { animando = false; }
+  });
+};
+
 window.getAuthSession = () => sesion &&
   { provider: sesion.user.app_metadata.provider, name: sesion.user.id };
 
@@ -18,7 +28,7 @@ window.signInWithProvider = async (provider) => {
 };
 window.signOutUser = () => db.auth.signOut();
 
-window.loadRooms = () => salas.map((s) => ({ name: s.id, welcomeMessage: s.welcome || '' }));
+window.loadRooms = () => salas.map((s) => ({ name: s.nombre || s.id, welcomeMessage: s.welcome || '' }));
 window.loadModules = () => Object.fromEntries(Object.entries(COL).map(
   ([k, c]) => [k, !salas.length || salas.some((s) => s[c])]));
 
@@ -41,8 +51,14 @@ document.getElementById('authConnectBar').classList.add('!hidden');
 // Los interruptores ahora están dentro de cada sala
 window.renderModuleBar = () => document.getElementById('panelModuleBar').classList.add('hidden');
 
-sectionsMeta.splice(1, 0, { id: 'rooms', label: 'Tus salas', icon: 'meeting_room',
-  tip: 'Añade tu sala (máximo 4) y tócala. Dentro verás Bienvenida, Juegos y Comandos: toca uno para editarlo o apagarlo.' });
+// Bienvenida, Juegos y Comandos solo aparecen dentro de cada sala
+for (let i = sectionsMeta.length - 1; i >= 0; i--) {
+  if (COL[sectionsMeta[i].id] || sectionsMeta[i].id === 'ranking') sectionsMeta.splice(i, 1);
+}
+sectionsMeta.unshift({ id: 'rooms', label: 'Tus salas', icon: 'meeting_room',
+  tip: 'Añade tu sala (máximo 4) y tócala. Dentro verás Bienvenida, Juegos y Comandos: toca uno para editarlo o apagarlo. Cada sala tiene su Ranking.' });
+const contador = document.querySelectorAll('#home .tabular-nums')[1];
+if (contador) contador.textContent = sectionsMeta.length;
 
 const caja = 'rounded-md bg-dark-surface-container-low border border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-sm';
 const boton = 'rounded-full border border-dark-outline-variant px-gutter-md py-gutter-xs font-label text-label-sm';
@@ -52,6 +68,7 @@ const titulo = 'font-headline text-headline-md text-dark-on-surface';
 
 panels.rooms = `<div class="flex flex-col gap-gutter-md">
   <h2 class="${titulo}">Tus salas</h2>
+  <a href="${botProfile}" target="_blank" rel="noopener" class="${boton} text-center">Agregar como amigo al bot</a>
   <div id="salaForm" class="${caja}">
     <input id="roomInput" placeholder="ID o enlace de tu sala" class="${campo}">
     <button id="roomAddBtn" type="button" onclick="checkRoom()" class="${principal}">Añadir sala</button>
@@ -60,12 +77,29 @@ panels.rooms = `<div class="flex flex-col gap-gutter-md">
   <div id="salasLista" class="flex flex-col gap-gutter-md"></div>
 </div>`;
 
-panels.welcome = `<div class="flex flex-col gap-gutter-md">
-  <h2 class="${titulo}">Bienvenida</h2>
-  <p>Agrega a KAI BOT como amigo y luego configura tus salas.</p>
-  <a href="${botProfile}" target="_blank" rel="noopener" class="${principal} text-center">Agregar como amigo al bot</a>
-  <button type="button" onclick="openPanel('rooms')" class="${boton}">Ir a Tus salas</button>
+const NOVEDADES = [
+  ['Animaciones', 'Los paneles y el inicio de sesión ahora abren y cierran con movimiento.'],
+  ['Tus salas', 'Panel propio para añadir hasta 4 salas. Cada sala tiene un solo dueño.'],
+  ['Cada sala por separado', 'Bienvenida, Juegos y Comandos se configuran dentro de cada sala.'],
+  ['Mensajes y plantillas', 'Cada sala guarda su propio saludo.'],
+  ['Interruptores', 'ACTIVADO en verde y DESACTIVADO en rojo.'],
+  ['Botones del bot', 'Entrar bot y Reiniciar bot guardan la orden. La conexión real con IMVU aún está en preparación.'],
+  ['Nombre de la sala', 'Preparado para mostrar el nombre de IMVU cuando el bot lo envíe.'],
+  ['Cuentas en la nube', 'Acceso con Google o Discord y salas guardadas en tu cuenta.'],
+  ['Nuevo diseño', 'Fondo rosa y morado, tarjetas redondeadas y mascota renovada.'],
+  ['Privacidad', 'Nueva página de política de privacidad.'],
+  ['Ranking por sala', 'Cada sala tiene su propia clasificación.']
+];
+panels.news = `<div class="flex flex-col gap-gutter-md">
+  <h2 class="${titulo}">Novedades</h2>
+  ${NOVEDADES.map(([t, d]) => `<div class="${caja}"><strong class="font-title text-title-md">${t}</strong><p class="font-body text-body-md">${d}</p></div>`).join('')}
 </div>`;
+
+panels.guide = panels.guide
+  .replace('Abre Bienvenida y pulsa', 'Abre Tus salas y pulsa')
+  .replace('en la sección Juegos', 'dentro de tu sala');
+panels.notifications = panels.notifications
+  .replace('Consulta la sección Juegos', 'Entra en una de tus salas');
 
 const borradores = {};
 const NOMBRES = { chill: 'Sala chill', games: 'Sala de juegos', night: 'Ambiente nocturno' };
@@ -82,7 +116,7 @@ function btn(texto, clase, f) {
   b.onclick = f;
   return b;
 }
-const ir = (sala, parte = null) => { abierta = sala; apartado = parte; renderRoomsUI(); };
+const ir = conAnim((sala, parte = null) => { abierta = sala; apartado = parte; renderRoomsUI(); });
 
 function editor(sala) {
   const [nombre] = FUNCIONES[apartado];
@@ -124,6 +158,19 @@ function editor(sala) {
   return d;
 }
 
+function ranking(sala) {
+  const d = el('div', caja);
+  const lista = el('div', 'flex flex-col gap-gutter-xs', 'Cargando…');
+  d.append(btn('← Volver a la sala', boton, () => ir(sala.id)), el('h3', titulo, 'Ranking'), lista);
+  db.from('puntos').select('nombre,puntos').eq('room_id', sala.id)
+    .order('puntos', { ascending: false }).limit(10).then(({ data, error }) => {
+      if (error) return (lista.textContent = 'No se pudo cargar el ranking.');
+      if (!data.length) return (lista.textContent = 'Todavía no hay puntos en esta sala.');
+      lista.replaceChildren(...data.map((j, i) => el('p', 'font-title text-title-md', `${i + 1}. ${j.nombre}: ${j.puntos} puntos`)));
+    });
+  return d;
+}
+
 function vistaSala(sala) {
   const d = el('div', 'flex flex-col gap-gutter-md');
   const rejilla = el('div', 'grid grid-cols-3 gap-gutter-sm');
@@ -138,7 +185,7 @@ function vistaSala(sala) {
   }
   d.append(
     btn('← Mis salas', boton, () => ir(null)),
-    el('h3', titulo, `Sala ${sala.id}`),
+    el('h3', titulo, sala.nombre || `Sala ${sala.id}`),
     el('p', 'font-label text-label-sm', sala.aprobada ? 'Activa' : 'Pendiente de aprobación'),
     el('p', 'font-label text-label-lg', sala.bot_dentro ? '🟢 El bot está en tu sala'
       : sala.orden ? '🟡 Esperando al bot…' : '🔴 El bot no está en la sala'),
@@ -146,6 +193,7 @@ function vistaSala(sala) {
     btn('Reiniciar bot', boton, () => ordenar(sala, 'reiniciar')),
     btn('Actualizar estado', boton, () => cargar()),
     rejilla,
+    btn('🏆 Ranking de esta sala', principal, () => ir(sala.id, 'ranking')),
     btn('Quitar sala', boton, async () => {
       if (!confirm('¿Quitar esta sala y su ranking?')) return;
       const { error } = await db.from('salas').delete().eq('id', sala.id);
@@ -171,9 +219,9 @@ window.renderRoomsUI = () => {
   const sala = salas.find((x) => x.id === abierta);
   document.getElementById('salaForm').classList.toggle('!hidden', !!sala);
   document.getElementById('roomAddBtn').disabled = salas.length >= 4;
-  if (sala) return lista.replaceChildren(apartado ? editor(sala) : vistaSala(sala));
+  if (sala) return lista.replaceChildren(apartado === 'ranking' ? ranking(sala) : apartado ? editor(sala) : vistaSala(sala));
   lista.replaceChildren(...salas.map((x, i) =>
-    btn(`Sala ${i + 1}: ${x.id}  ›`, `${caja} text-left font-title text-title-md`, () => ir(x.id))));
+    btn(`${x.nombre || `Sala ${i + 1}: ${x.id}`}  ›`, `${caja} text-left font-title text-title-md`, () => ir(x.id))));
   if (!salas.length) lista.textContent = 'No tienes salas agregadas, agrega una o más usando el enlace de tu sala.';
 };
 
@@ -189,6 +237,10 @@ window.renderActiveRoomSummary = () => {
   const b = document.querySelector('#activeRoomSummary button');
   if (b) b.onclick = () => openPanel('rooms');
 };
+
+for (const n of ['start', 'openPanel', 'backToMenu', 'goHome', 'openLanguageFromHeader']) {
+  window[n] = conAnim(window[n]);
+}
 
 window.checkRoom = async () => {
   const input = document.getElementById('roomInput');
@@ -206,6 +258,15 @@ window.checkRoom = async () => {
   decir('Sala añadida. Pendiente de aprobación.');
 };
 
+// Inicio y cierre de sesión, también animados
+const cambiarSesion = conAnim((id) => {
+  original();
+  document.documentElement.classList.remove('kai-sesion'); // ya se sabe si hay sesión
+  document.getElementById('authStatusText').textContent =
+    id ? 'Sesión iniciada. Tus salas se guardan en la nube.' : 'Inicia sesión para continuar.';
+  if (id) cargar(); else pintar();
+});
+
 db.auth.onAuthStateChange((_e, nueva) => setTimeout(() => {
   sesion = nueva;
   const id = nueva?.user.id ?? null;
@@ -214,10 +275,7 @@ db.auth.onAuthStateChange((_e, nueva) => setTimeout(() => {
   salas = [];
   selectedRoomIndex = null;
   activeSection = null;
-  original();
-  document.getElementById('authStatusText').textContent =
-    id ? 'Sesión iniciada. Tus salas se guardan en la nube.' : 'Inicia sesión para continuar.';
-  if (id) cargar(); else pintar();
+  cambiarSesion(id);
 }));
 
 // Decoración
@@ -247,4 +305,9 @@ input:focus,textarea:focus{box-shadow:0 0 0 3px #ff5c8a66!important}
 .kai-sw.on i:after{left:38px}
 .kai-sw.off{color:#ff8a95;border-color:#ff4d5e;background:#3d1119}
 .kai-sw.off i{background:#ff4d5e}
+::view-transition-old(root){animation:kai-sale .22s ease-in both;mix-blend-mode:normal}
+::view-transition-new(root){animation:kai-entra .38s cubic-bezier(.2,.8,.2,1) .16s both;mix-blend-mode:normal}
+@keyframes kai-sale{to{opacity:0;transform:scale(.92)}}
+@keyframes kai-entra{from{opacity:0;transform:translateY(40px) scale(.96)}}
+@media (prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}
 ` }));
