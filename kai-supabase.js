@@ -219,6 +219,10 @@ window.renderRoomsUI = () => {
   const sala = salas.find((x) => x.id === abierta);
   document.getElementById('salaForm').classList.toggle('!hidden', !!sala);
   document.getElementById('roomAddBtn').disabled = salas.length >= 4;
+  const aviso = document.getElementById('roomMessage');
+  const limite = 'Alcanzaste el límite de salas (4 de 4). Quita una para añadir otra.';
+  if (salas.length >= 4) aviso.textContent = limite;
+  else if (aviso.textContent === limite) aviso.textContent = '';
   if (sala) return lista.replaceChildren(apartado === 'ranking' ? ranking(sala) : apartado ? editor(sala) : vistaSala(sala));
   lista.replaceChildren(...salas.map((x, i) =>
     btn(`${x.nombre || `Sala ${i + 1}: ${x.id}`}  ›`, `${caja} text-left font-title text-title-md`, () => ir(x.id))));
