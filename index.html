@@ -142,30 +142,35 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </span>
           <span class="flex flex-col">
             <span class="font-display text-title-md tracking-wide text-dark-on-surface">KAI <span class="text-brand-red">BOT</span></span>
-            <span class="hidden sm:inline font-label text-label-sm text-dark-on-surface-variant">Panel oficial: KAI BOT</span>
+            <span id="headerSubtitle" class="hidden sm:inline font-label text-label-sm text-dark-on-surface-variant">Panel oficial: KAI BOT</span>
           </span>
         </button>
 
         <nav class="flex items-center gap-gutter-xs sm:gap-gutter-sm" aria-label="Navegación principal">
           <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="hidden md:inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container-high border border-dark-outline-variant text-dark-tertiary font-label">
             <span class="w-2 h-2 rounded-full bg-dark-tertiary" aria-hidden="true"></span>
-            <span data-design-text-token="label-sm" class="text-label-sm">Panel disponible</span>
+            <span id="headerStatusText" data-design-text-token="label-sm" class="text-label-sm">Panel disponible</span>
           </span>
 
           <button type="button" onclick="goHome()" class="inline-flex items-center gap-gutter-xs rounded-full bg-dark-surface-container-high border border-dark-outline-variant px-gutter-md py-gutter-xs sm:py-gutter-sm text-dark-on-surface font-label hover:border-dark-primary hover:text-dark-primary transition-colors duration-state-change ease-state-change">
             <span class="material-symbols-outlined text-label-lg" aria-hidden="true">home</span>
-            <span data-design-text-token="label-lg" class="text-label-lg">Inicio</span>
+            <span id="navHomeLabel" data-design-text-token="label-lg" class="text-label-lg">Inicio</span>
           </button>
 
           <button type="button" onclick="start()" class="hidden sm:inline-flex items-center gap-gutter-xs rounded-full bg-dark-primary px-gutter-md py-gutter-sm text-dark-on-primary font-label hover:bg-dark-primary-container hover:text-dark-on-primary-container transition-colors duration-state-change ease-state-change">
             <span class="material-symbols-outlined text-label-lg" aria-hidden="true">dashboard</span>
-            <span data-design-text-token="label-lg" class="text-label-lg">Abrir panel</span>
+            <span id="navOpenLabel" data-design-text-token="label-lg" class="text-label-lg">Abrir panel</span>
           </button>
 
           <a href="https://discord.gg/DVP4PcdxA" target="_blank" rel="noopener" aria-label="Unirse a Discord" class="inline-flex items-center gap-gutter-xs rounded-full bg-discord-surface border border-discord px-gutter-sm sm:px-gutter-md py-gutter-xs sm:py-gutter-sm text-discord-on-surface font-label hover:bg-discord transition-colors duration-state-change ease-state-change">
             <span class="material-symbols-outlined text-label-lg" aria-hidden="true">forum</span>
             <span data-design-text-token="label-lg" class="hidden sm:inline text-label-lg">Discord</span>
           </a>
+
+          <button id="headerFlagBtn" type="button" onclick="openLanguageFromHeader()" title="Cambiar idioma" aria-label="Cambiar idioma de la página" class="inline-flex items-center gap-gutter-xs rounded-full bg-dark-surface-container-high border border-dark-outline-variant px-gutter-sm py-gutter-xs sm:py-gutter-sm text-dark-on-surface font-label text-label-sm hover:border-dark-primary transition-colors duration-state-change ease-state-change">
+            <span id="headerFlagIcon" class="inline-flex items-center justify-center w-5 h-3.5 rounded-sm overflow-hidden shrink-0"></span>
+            <span id="headerLangCode" class="hidden md:inline font-label text-label-sm text-dark-on-surface-variant">ES</span>
+          </button>
         </nav>
       </div>
     </header>
@@ -182,26 +187,26 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <div class="lg:col-span-7 flex flex-col items-center text-center lg:items-start lg:text-left gap-gutter-md lg:gap-gutter-lg">
                 <div class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-full bg-dark-secondary-container border border-dark-outline-variant text-dark-on-secondary-container">
                   <span class="material-symbols-outlined text-label-lg" aria-hidden="true">verified</span>
-                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Panel oficial: KAI BOT</span>
+                  <span id="heroBadgeText" data-design-text-token="label-sm" class="font-label text-label-sm">Panel oficial: KAI BOT</span>
                 </div>
 
-                <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-dark-on-surface text-balance">
+                <h1 id="heroTitle" class="font-display text-display-lg-mobile lg:text-display-lg text-dark-on-surface text-balance">
                   Tu sala cobra vida con <span class="text-brand-red">KAI BOT</span>
                 </h1>
 
-                <p class="font-body text-body-md lg:text-body-lg text-dark-on-surface-variant max-w-prose text-pretty">
+                <p id="heroSubtitle" class="font-body text-body-md lg:text-body-lg text-dark-on-surface-variant max-w-prose text-pretty">
                   Da la bienvenida automática a tus invitados, organiza rondas de juegos con un comando y mantén el orden de tu sala desde un panel claro, honesto y fácil de usar.
                 </p>
 
                 <div class="w-full lg:w-auto flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-sm sm:gap-gutter-md pt-gutter-xs">
                   <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="start()" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-dark-primary px-gutter-xl py-gutter-sm sm:py-gutter-md text-dark-on-primary font-label transition-colors duration-state-change ease-state-change hover:bg-dark-primary-container hover:text-dark-on-primary-container">
-                    <span data-design-text-token="label-lg" class="text-label-lg">Explorar el panel</span>
+                    <span id="heroCtaLabel" data-design-text-token="label-lg" class="text-label-lg">Explorar el panel</span>
                     <span class="material-symbols-outlined text-label-lg" aria-hidden="true">arrow_forward</span>
                   </button>
 
                   <a href="https://www.imvu.com/next/av/kaixbot/" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-dark-surface-container-high border border-dark-outline-variant px-gutter-lg py-gutter-sm sm:py-gutter-md text-dark-on-surface font-label hover:border-dark-primary hover:text-dark-primary transition-colors duration-state-change ease-state-change">
                     <span class="material-symbols-outlined text-label-lg" aria-hidden="true">person_add</span>
-                    <span data-design-text-token="label-lg" class="text-label-lg">Agregar al bot en IMVU</span>
+                    <span id="heroAddBotLabel" data-design-text-token="label-lg" class="text-label-lg">Agregar al bot en IMVU</span>
                   </a>
 
                   <button id="installButton" type="button" onclick="installApp()" class="hidden inline-flex items-center justify-center gap-gutter-sm rounded-full bg-dark-surface-container-high border border-dark-primary px-gutter-lg py-gutter-sm sm:py-gutter-md text-dark-primary font-label">
@@ -215,21 +220,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <div class="lg:col-span-5">
                 <article class="rounded-lg bg-dark-surface-container/95 border border-dark-outline-variant p-gutter-md lg:p-gutter-lg flex flex-col gap-gutter-md">
                   <div class="flex items-center gap-gutter-md">
-                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrCmiT440b2Ao_vfaMnKcOl6dbxZg8a1BWLXBAOujYV1NOHNGGW7AOZ6FJ8Y5QChML21xyIJNQdwznrZG0_C8cvKeqgQz1kUz0gFdpuOgzbNmKq1k_Zqf8AfI_ET3ZPswtWBX3uOI30ix5cZ0Ja_6HEQcjilyGmJkdgGELEtabjl6iT3j5MBs9oyZhy8EXltbNKvXA7BqKBC4x6snh465ioGI2sdb1zXeo25I4jayd5l0qY" alt="Mascota oficial de KAI BOT" class="w-20 h-20 lg:w-24 lg:h-24 rounded-lg object-cover border border-dark-primary/50 shrink-0" data-stitch-original-src="f8447a1750cf46ad===../../images/kai_mascot.jpg">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrCmiT440b2Ao_vfaMnKcOl6dbxZg8a1BWLXBAOujYV1NOHNGGW7AOZ6FJ8Y5QChML21xyIJNQdwznrZG0_C8cvKeqgQz1kUz0gFdpuOgzbNmKq1k_Zqf8AfI_ET3ZPswtWBX3uOI30ix5cZ0Ja_6HEQcjilyGmJkdgGELEtabjl6iT3j5MBs9oyZhy8EXltbNKvXA7BqKBC4x6snh465ioGI2sdb1zXeo25I4jayd5l0qY" alt="Mascota oficial de KAI BOT" class="w-20 h-20 lg:w-24 lg:h-24 rounded-lg object-cover border border-dark-primary/70 ring-2 ring-dark-primary/30 shadow-[0_0_24px_-6px_rgba(255,56,100,0.45)] shrink-0" data-stitch-original-src="f8447a1750cf46ad===../../images/kai_mascot.jpg">
                     <div class="flex flex-col gap-gutter-xs">
                       <span class="inline-flex items-center gap-gutter-xs self-start px-gutter-sm py-gutter-xs rounded-full bg-dark-secondary-container text-dark-on-secondary-container font-label text-label-sm">
                         <span class="material-symbols-outlined text-label-sm" aria-hidden="true">auto_awesome</span>
                         <span>Asistente KAI</span>
                       </span>
-                      <h2 class="font-headline text-headline-md text-dark-on-surface">Hola, soy KAI</h2>
+                      <h2 id="heroMascotGreeting" class="font-headline text-headline-md text-dark-on-surface">Hola, soy KAI</h2>
                     </div>
                   </div>
-                  <p class="font-body text-body-md text-dark-on-surface-variant text-pretty">
+                  <p id="heroMascotDesc" class="font-body text-body-md text-dark-on-surface-variant text-pretty">
                     Te acompañaré dentro del panel para explicarte paso a paso cómo funciona cada sección: desde la bienvenida y los juegos hasta las reglas y el estado del sistema.
                   </p>
                   <div class="grid grid-cols-3 gap-gutter-sm pt-gutter-xs border-t border-dark-outline-variant">
                     <div class="flex flex-col gap-gutter-xs">
-                      <span class="font-headline text-headline-md text-dark-primary tabular-nums">9</span>
+                      <span id="heroGamesCount" class="font-headline text-headline-md text-dark-primary tabular-nums">12</span>
                       <span class="font-label text-label-sm text-dark-on-surface-variant">Juegos</span>
                     </div>
                     <div class="flex flex-col gap-gutter-xs">
@@ -282,8 +287,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <!-- Desktop Left Navigation Rail -->
           <aside class="hidden lg:flex lg:col-span-3 rounded-lg bg-dark-surface-container border border-dark-outline-variant p-gutter-md flex-col gap-gutter-xs sticky top-24">
             <div class="px-gutter-sm py-gutter-xs mb-gutter-xs border-b border-dark-outline-variant flex items-center justify-between">
-              <span class="font-label text-label-sm uppercase tracking-wider text-dark-on-surface-variant">Secciones</span>
-              <button type="button" onclick="backToMenu()" class="font-label text-label-sm text-dark-primary hover:underline">Ver todas</button>
+              <span id="sidebarTitle" class="font-label text-label-sm uppercase tracking-wider text-dark-on-surface-variant">Secciones</span>
+              <button id="sidebarViewAll" type="button" onclick="backToMenu()" class="font-label text-label-sm text-dark-primary hover:underline">Ver todas</button>
             </div>
             <div id="sidebarNav" class="flex flex-col gap-gutter-xs"></div>
           </aside>
@@ -293,12 +298,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
             <!-- Persistent Mascot Guide Banner -->
             <article class="rounded-lg bg-dark-surface-container-high border border-dark-primary/40 p-gutter-md lg:p-gutter-lg flex items-start sm:items-center gap-gutter-md lg:gap-gutter-lg">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCmiT440b2Ao_vfaMnKcOl6dbxZg8a1BWLXBAOujYV1NOHNGGW7AOZ6FJ8Y5QChML21xyIJNQdwznrZG0_C8cvKeqgQz1kUz0gFdpuOgzbNmKq1k_Zqf8AfI_ET3ZPswtWBX3uOI30ix5cZ0Ja_6HEQcjilyGmJkdgGELEtabjl6iT3j5MBs9oyZhy8EXltbNKvXA7BqKBC4x6snh465ioGI2sdb1zXeo25I4jayd5l0qY" alt="Mascota KAI explicando la sección" class="w-16 h-16 lg:w-20 lg:h-20 rounded-lg object-cover border border-dark-primary/60 shrink-0" data-stitch-original-src="f8447a1750cf46ad===../../images/kai_mascot.jpg">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCmiT440b2Ao_vfaMnKcOl6dbxZg8a1BWLXBAOujYV1NOHNGGW7AOZ6FJ8Y5QChML21xyIJNQdwznrZG0_C8cvKeqgQz1kUz0gFdpuOgzbNmKq1k_Zqf8AfI_ET3ZPswtWBX3uOI30ix5cZ0Ja_6HEQcjilyGmJkdgGELEtabjl6iT3j5MBs9oyZhy8EXltbNKvXA7BqKBC4x6snh465ioGI2sdb1zXeo25I4jayd5l0qY" alt="Mascota KAI explicando la sección" class="w-16 h-16 lg:w-20 lg:h-20 rounded-lg object-cover border border-dark-primary/70 ring-2 ring-dark-primary/30 shadow-[0_0_24px_-6px_rgba(255,56,100,0.45)] shrink-0" data-stitch-original-src="f8447a1750cf46ad===../../images/kai_mascot.jpg">
               <div class="flex flex-col gap-gutter-xs flex-1">
                 <div class="flex flex-wrap items-center gap-gutter-sm">
                   <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-dark-secondary-container text-dark-on-secondary-container font-label text-label-sm">
                     <span class="material-symbols-outlined text-label-sm" aria-hidden="true">smart_toy</span>
-                    <span>Guía de KAI</span>
+                    <span id="mascotGuideBadge">Guía de KAI</span>
                   </span>
                   <span id="mascotTopic" class="font-label text-label-sm text-dark-primary">Panel general</span>
                 </div>
@@ -310,9 +315,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
             <!-- Responsive Grid of 13 Vector-Icon Tiles (Zero Emojis) -->
             <div id="dashboardGridView" class="flex flex-col gap-gutter-md">
-              <div>
-                <h2 id="dashboardTitle" class="font-headline text-headline-md lg:text-headline-lg text-dark-on-surface">Panel de funciones</h2>
-                <p id="dashboardSubtitle" class="font-body text-body-md text-dark-on-surface-variant">Elige una categoría para ver sus detalles, comandos y consejos.</p>
+              <div class="flex flex-wrap items-start justify-between gap-gutter-sm">
+                <div>
+                  <h2 id="dashboardTitle" class="font-headline text-headline-md lg:text-headline-lg text-dark-on-surface">Panel de funciones</h2>
+                  <p id="dashboardSubtitle" class="font-body text-body-md text-dark-on-surface-variant">Elige una categoría para ver sus detalles, comandos y consejos.</p>
+                </div>
+                <button type="button" onclick="sharePanel()" class="inline-flex items-center gap-gutter-xs rounded-full bg-dark-surface-container-high border border-dark-outline-variant px-gutter-md py-gutter-xs text-dark-on-surface font-label text-label-sm hover:border-dark-primary hover:text-dark-primary transition-colors">
+                  <span class="material-symbols-outlined text-label-sm" aria-hidden="true">share</span>
+                  <span id="sharePanelLabel">Compartir panel</span>
+                </button>
               </div>
               <div class="rounded-md bg-dark-surface-container-low border border-dark-outline-variant p-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
                 <div class="flex items-center gap-gutter-xs text-dark-primary">
@@ -338,6 +349,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   </button>
                 </div>
               </div>
+              <div id="activeRoomSummary" class="hidden rounded-md bg-dark-surface-container-low border border-dark-outline-variant p-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm"></div>
               <div id="tileGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-gutter-sm sm:gap-gutter-md items-stretch"></div>
             </div>
 
@@ -350,6 +362,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 </button>
                 <span id="panelCategoryBadge" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-dark-secondary-container text-dark-on-secondary-container font-label text-label-sm"></span>
               </div>
+              <div id="panelModuleBar" class="hidden rounded-md bg-dark-surface-container-low border border-dark-outline-variant p-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm"></div>
               <div id="panelContent" class="flex flex-col gap-gutter-md"></div>
             </div>
 
@@ -367,7 +380,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <footer class="border-t border-dark-outline-variant bg-dark-surface-container-lowest">
       <div class="max-w-[1200px] mx-auto px-page-margin lg:px-gutter-lg py-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md text-center sm:text-left">
         <span class="font-body text-body-md text-dark-on-surface-variant">Panel oficial: KAI BOT · Entretenimiento para IMVU</span>
-        <div class="flex items-center gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-center gap-gutter-md">
+          <button type="button" onclick="sharePanel()" class="font-label text-label-sm text-dark-primary hover:underline">Compartir panel</button>
           <a href="https://www.imvu.com/next/av/kaixbot/" target="_blank" rel="noopener" class="font-label text-label-sm text-dark-primary hover:underline">Perfil en IMVU</a>
           <a href="https://discord.gg/DVP4PcdxA" target="_blank" rel="noopener" class="font-label text-label-sm text-dark-primary hover:underline">Comunidad Discord</a>
         </div>
@@ -398,9 +412,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       { id: "profile", label: "Perfil del bot", icon: "smart_toy", tip: "Ficha oficial de KAI BOT con su plataforma, especialidad y enlaces verificados de IMVU y Discord." }
     ];
 
-    function gameCard(command, name, description, iconName) {
+    function gameCard(command, name, description, iconName, category) {
       return `
-        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="command-item rounded-md bg-dark-surface-container-low border border-dark-outline-variant p-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md hover:border-dark-primary transition-colors duration-state-change ease-state-change">
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-game-cat="${category || 'general'}" class="command-item rounded-md bg-dark-surface-container-low border border-dark-outline-variant p-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md hover:border-dark-primary transition-colors duration-state-change ease-state-change">
           <div class="flex items-start gap-gutter-md">
             <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-dark-secondary-container text-dark-on-secondary-container shrink-0">
               <span class="material-symbols-outlined" aria-hidden="true">${iconName}</span>
@@ -422,17 +436,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
 
     const gamesHTML =
-      gameCard("!botella", "Juego de la botella", "Inicia una ronda de preguntas y retos divertidos y apropiados para la sala.", "liquor") +
-      gameCard("!trivia", "Trivia", "Pon a prueba tus conocimientos con preguntas generales.", "quiz") +
-      gameCard("!adivinanza", "Adivinanzas", "Resuelve acertijos y descubre la respuesta.", "psychology") +
-      gameCard("!dados", "Dados", "Juega una ronda de dados y prueba tu suerte.", "casino") +
-      gameCard("!quien", "¿Quién?", "Elige al azar a un participante para situaciones divertidas y chismosas.", "group") +
-      gameCard("!numero", "Número", "Participa en el juego de números.", "pin") +
-      gameCard("!suerte", "Suerte", "Descubre qué tan afortunado eres en esta ronda.", "auto_awesome") +
-      gameCard("!ranking", "Ranking", "Consulta la clasificación cuando esté conectada.", "leaderboard") +
-      gameCard("!emoji", "Emoji", "Acepta desafíos y adivina usando emojis.", "mood");
+      gameCard("!botella", "Juego de la botella", "Inicia una ronda de preguntas y retos divertidos y apropiados para la sala.", "liquor", "grupo") +
+      gameCard("!trivia", "Trivia", "Pon a prueba tus conocimientos con preguntas generales.", "quiz", "preguntas") +
+      gameCard("!adivinanza", "Adivinanzas", "Resuelve acertijos y descubre la respuesta.", "psychology", "preguntas") +
+      gameCard("!dados", "Dados", "Juega una ronda de dados y prueba tu suerte.", "casino", "azar") +
+      gameCard("!quien", "¿Quién?", "Elige al azar a un participante para situaciones divertidas y chismosas.", "group", "grupo") +
+      gameCard("!numero", "Número", "Participa en el juego de números.", "pin", "azar") +
+      gameCard("!suerte", "Suerte", "Descubre qué tan afortunado eres en esta ronda.", "auto_awesome", "azar") +
+      gameCard("!ranking", "Ranking", "Consulta la clasificación cuando esté conectada.", "leaderboard", "azar") +
+      gameCard("!emoji", "Emoji", "Acepta desafíos y adivina usando emojis.", "mood", "preguntas") +
+      gameCard("!ship", "Compatibilidad", "Calcula el porcentaje de química entre dos personas de la sala con un comentario divertido.", "favorite", "grupo") +
+      gameCard("!ruleta", "Ruleta de retos", "Gira una ruleta rápida con acciones y retos ligeros para animar la sala.", "donut_large", "azar") +
+      gameCard("!duelo", "Duelo rápido", "Dos participantes se retan y el bot decide al ganador con un minirelato gracioso.", "swords", "grupo");
 
-    const commandsHTML = gameCard("!help", "Ayuda", "Muestra la lista de comandos generales disponibles.", "help");
+    const commandsHTML = gameCard("!help", "Ayuda", "Muestra la lista de comandos generales disponibles.", "help", "general");
 
     const panels = {
       welcome: `
@@ -464,6 +481,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <h3 class="font-title text-title-md text-dark-on-surface">Puedes editar el mensaje de bienvenida desde aquí</h3>
               </div>
               <span id="selectedRoomLabel" class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container-high border border-dark-outline-variant font-label text-label-sm text-dark-primary"></span>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-xs">
+              <span class="font-label text-label-sm text-dark-outline">Plantillas rápidas:</span>
+              <button type="button" onclick="applyWelcomeTemplate('chill')" class="inline-flex items-center rounded-full bg-dark-surface-container-high border border-dark-outline-variant px-gutter-md py-gutter-xs font-label text-label-sm text-dark-on-surface hover:border-dark-primary hover:text-dark-primary transition-colors">Sala chill</button>
+              <button type="button" onclick="applyWelcomeTemplate('games')" class="inline-flex items-center rounded-full bg-dark-surface-container-high border border-dark-outline-variant px-gutter-md py-gutter-xs font-label text-label-sm text-dark-on-surface hover:border-dark-primary hover:text-dark-primary transition-colors">Sala de juegos</button>
+              <button type="button" onclick="applyWelcomeTemplate('night')" class="inline-flex items-center rounded-full bg-dark-surface-container-high border border-dark-outline-variant px-gutter-md py-gutter-xs font-label text-label-sm text-dark-on-surface hover:border-dark-primary hover:text-dark-primary transition-colors">Ambiente nocturno</button>
             </div>
             <textarea id="welcomeMessageInput" rows="3" oninput="updateWelcomePreview()" placeholder="Escribe el saludo que verán tus invitados al entrar a la sala..." class="w-full rounded-DEFAULT bg-dark-surface-container-lowest border border-dark-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-dark-on-surface placeholder:text-dark-outline focus:border-dark-primary focus:ring-1 focus:ring-dark-primary"></textarea>
             <div class="rounded-DEFAULT bg-dark-surface-container-lowest border border-dark-outline-variant px-gutter-md py-gutter-sm flex flex-col gap-gutter-xs">
@@ -511,6 +534,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <button type="button" data-preview-cmd="!dados" onclick="showGamePreview('!dados')" class="preview-cmd-btn inline-flex items-center rounded-full bg-dark-surface-container-high border border-dark-outline-variant px-gutter-md py-gutter-xs font-code text-code-md text-dark-on-surface hover:border-dark-primary transition-colors">!dados</button>
               <button type="button" data-preview-cmd="!quien" onclick="showGamePreview('!quien')" class="preview-cmd-btn inline-flex items-center rounded-full bg-dark-surface-container-high border border-dark-outline-variant px-gutter-md py-gutter-xs font-code text-code-md text-dark-on-surface hover:border-dark-primary transition-colors">!quien</button>
               <button type="button" data-preview-cmd="!suerte" onclick="showGamePreview('!suerte')" class="preview-cmd-btn inline-flex items-center rounded-full bg-dark-surface-container-high border border-dark-outline-variant px-gutter-md py-gutter-xs font-code text-code-md text-dark-on-surface hover:border-dark-primary transition-colors">!suerte</button>
+              <button type="button" data-preview-cmd="!ship" onclick="showGamePreview('!ship')" class="preview-cmd-btn inline-flex items-center rounded-full bg-dark-surface-container-high border border-dark-outline-variant px-gutter-md py-gutter-xs font-code text-code-md text-dark-on-surface hover:border-dark-primary transition-colors">!ship</button>
             </div>
             <div class="rounded-md bg-dark-surface-container-lowest border border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
               <div class="flex items-center gap-gutter-xs font-body text-body-md">
@@ -524,7 +548,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </div>
           </div>
 
-          <div class="flex flex-col gap-gutter-sm">${gamesHTML}</div>
+          <div class="flex flex-wrap items-center gap-gutter-xs">
+            <button type="button" data-game-filter="all" onclick="filterGames('all')" class="game-filter-btn inline-flex items-center rounded-full bg-dark-secondary-container border border-dark-primary px-gutter-md py-gutter-xs font-label text-label-sm text-dark-on-secondary-container transition-colors">Todos (12)</button>
+            <button type="button" data-game-filter="grupo" onclick="filterGames('grupo')" class="game-filter-btn inline-flex items-center rounded-full bg-dark-surface-container-high border border-dark-outline-variant px-gutter-md py-gutter-xs font-label text-label-sm text-dark-on-surface hover:border-dark-primary transition-colors">Grupo</button>
+            <button type="button" data-game-filter="azar" onclick="filterGames('azar')" class="game-filter-btn inline-flex items-center rounded-full bg-dark-surface-container-high border border-dark-outline-variant px-gutter-md py-gutter-xs font-label text-label-sm text-dark-on-surface hover:border-dark-primary transition-colors">Azar</button>
+            <button type="button" data-game-filter="preguntas" onclick="filterGames('preguntas')" class="game-filter-btn inline-flex items-center rounded-full bg-dark-surface-container-high border border-dark-outline-variant px-gutter-md py-gutter-xs font-label text-label-sm text-dark-on-surface hover:border-dark-primary transition-colors">Preguntas</button>
+          </div>
+
+          <div id="gamesList" class="flex flex-col gap-gutter-sm">${gamesHTML}</div>
           <p class="font-label text-label-sm text-dark-outline">Los comandos se ejecutarán desde el bot cuando esté integrado en IMVU.</p>
         </div>
       `,
@@ -758,17 +789,108 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       `
     };
 
+    const MODULES_STORAGE_KEY = "kai_panel_modules_v1";
+    const BOT_MODULES = {
+      welcome: { name: "Bienvenida", offHint: "Cuando conectes el bot, no enviará mensajes de bienvenida al entrar alguien a la sala." },
+      games: { name: "Juegos", offHint: "Cuando conectes el bot, no leerá ni responderá comandos de juego como !botella o !trivia." },
+      commands: { name: "Comandos", offHint: "Cuando conectes el bot, no responderá a comandos generales como !help." }
+    };
+
+    function loadModules() {
+      const defaults = { welcome: true, games: true, commands: true };
+      try {
+        const raw = localStorage.getItem(MODULES_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : {};
+        return {
+          welcome: parsed.welcome !== false,
+          games: parsed.games !== false,
+          commands: parsed.commands !== false
+        };
+      } catch (e) {
+        return defaults;
+      }
+    }
+
+    function saveModules(mods) {
+      try {
+        localStorage.setItem(MODULES_STORAGE_KEY, JSON.stringify(mods));
+      } catch (e) {}
+    }
+
+    function renderModuleBar(id) {
+      const bar = document.getElementById("panelModuleBar");
+      if (!bar) return;
+      const modInfo = BOT_MODULES[id];
+      if (!modInfo) {
+        bar.classList.add("hidden");
+        bar.innerHTML = "";
+        return;
+      }
+      const mods = loadModules();
+      const isEnabled = mods[id] !== false;
+      bar.classList.remove("hidden");
+      bar.innerHTML = `
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center gap-gutter-xs">
+            <span class="inline-block w-2.5 h-2.5 rounded-full ${isEnabled ? "bg-dark-tertiary" : "bg-dark-outline"}"></span>
+            <span class="font-title text-title-md text-dark-on-surface">${modInfo.name}: ${isEnabled ? "Activo" : "Desactivado"}</span>
+          </div>
+          <p class="font-label text-label-sm text-dark-on-surface-variant">${isEnabled ? "El bot leerá y responderá a este panel cuando esté conectado." : modInfo.offHint}</p>
+        </div>
+        <button type="button" onclick="toggleModule('${id}')" class="self-start sm:self-center inline-flex items-center gap-gutter-xs rounded-full px-gutter-lg py-gutter-xs font-label text-label-lg shrink-0 transition-colors ${isEnabled ? "bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface hover:border-dark-primary hover:text-dark-primary" : "bg-dark-primary text-dark-on-primary hover:bg-dark-primary-container hover:text-dark-on-primary-container"}">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">${isEnabled ? "toggle_on" : "toggle_off"}</span>
+          <span>${modInfo.name}: ${isEnabled ? "Desactivar" : "Activar"}</span>
+        </button>
+      `;
+    }
+
+    function toggleModule(id) {
+      if (!BOT_MODULES[id]) return;
+      const mods = loadModules();
+      mods[id] = !(mods[id] !== false);
+      saveModules(mods);
+      renderModuleBar(id);
+      renderNavigation();
+      renderActiveRoomSummary();
+      if (id === "games") {
+        const currentCmdEl = document.getElementById("previewUserCmd");
+        if (currentCmdEl) showGamePreview(currentCmdEl.textContent.trim() || "!botella");
+      }
+      showToast(BOT_MODULES[id].name + (mods[id] ? " activado" : " desactivado"));
+    }
+
+    function getSectionText(id) {
+      const meta = sectionsMeta.find(s => s.id === id);
+      const t = uiTranslations[currentLang] || uiTranslations.es;
+      const custom = t.sections && t.sections[id];
+      return {
+        label: (custom && custom.label) || (meta ? meta.label : ""),
+        tip: (custom && custom.tip) || (meta ? meta.tip : ""),
+        icon: meta ? meta.icon : "apps"
+      };
+    }
+
     function renderNavigation() {
       const sidebar = document.getElementById("sidebarNav");
       const grid = document.getElementById("tileGrid");
-      sidebar.innerHTML = sectionsMeta.map(item => `
-        <button type="button" data-nav-id="${item.id}" onclick="openPanel('${item.id}')" onmouseenter="previewTip('${item.id}')" class="w-full flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded-DEFAULT text-left font-label text-label-lg transition-colors duration-state-change ${activeSection === item.id ? 'bg-dark-secondary-container text-dark-on-secondary-container' : 'text-dark-on-surface-variant hover:bg-dark-surface-container-high hover:text-dark-on-surface'}">
-          <span class="material-symbols-outlined text-title-md" aria-hidden="true">${item.icon}</span>
-          <span>${item.label}</span>
-        </button>
-      `).join("");
+      const mods = loadModules();
 
-      grid.innerHTML = sectionsMeta.map(item => `
+      sidebar.innerHTML = sectionsMeta.map(item => {
+        const text = getSectionText(item.id);
+        return `
+        <button type="button" data-nav-id="${item.id}" onclick="openPanel('${item.id}')" onmouseenter="previewTip('${item.id}')" class="w-full flex items-center justify-between gap-gutter-sm px-gutter-sm py-gutter-sm rounded-DEFAULT text-left font-label text-label-lg transition-colors duration-state-change ${activeSection === item.id ? 'bg-dark-secondary-container text-dark-on-secondary-container' : 'text-dark-on-surface-variant hover:bg-dark-surface-container-high hover:text-dark-on-surface'}">
+          <span class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">${item.icon}</span>
+            <span>${text.label}</span>
+          </span>
+          ${BOT_MODULES[item.id] && mods[item.id] === false ? '<span class="text-label-sm text-dark-outline">Off</span>' : ''}
+        </button>
+      `;
+      }).join("");
+
+      grid.innerHTML = sectionsMeta.map(item => {
+        const text = getSectionText(item.id);
+        return `
         <button
           type="button"
           data-component-id="card-interactive-2"
@@ -776,22 +898,27 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           data-component-variant="interactive"
           onclick="openPanel('${item.id}')"
           onmouseenter="previewTip('${item.id}')"
-          class="rounded-lg bg-dark-surface-container border border-dark-outline-variant p-gutter-md sm:p-gutter-lg flex flex-col items-center text-center sm:items-start sm:text-left gap-gutter-sm h-full transition-colors duration-state-change ease-state-change hover:bg-dark-surface-container-high hover:border-dark-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-primary"
+          class="rounded-lg bg-dark-surface-container border border-dark-outline-variant p-gutter-md sm:p-gutter-lg flex flex-col items-center text-center sm:items-start sm:text-left gap-gutter-sm h-full transition-all duration-state-change ease-state-change hover:bg-dark-surface-container-high hover:border-dark-primary hover:shadow-[0_0_20px_-6px_rgba(255,56,100,0.3)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-primary"
         >
-          <span class="inline-flex items-center justify-center w-11 h-11 rounded-md bg-dark-secondary-container text-dark-on-secondary-container">
-            <span class="material-symbols-outlined" aria-hidden="true">${item.icon}</span>
-          </span>
-          <span data-design-text-token="title-md" class="font-title text-label-lg sm:text-title-md text-dark-on-surface">${item.label}</span>
-          <span data-design-text-token="body-md" class="hidden sm:inline font-body text-body-md text-dark-on-surface-variant text-pretty">${item.tip}</span>
+          <div class="w-full flex items-center justify-center sm:justify-between gap-gutter-xs">
+            <span class="inline-flex items-center justify-center w-11 h-11 rounded-md bg-dark-secondary-container text-dark-on-secondary-container">
+              <span class="material-symbols-outlined" aria-hidden="true">${item.icon}</span>
+            </span>
+            ${BOT_MODULES[item.id] && mods[item.id] === false ? '<span class="hidden sm:inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-dark-surface-container-high border border-dark-outline-variant font-label text-label-sm text-dark-outline">Desactivado</span>' : ''}
+          </div>
+          <span data-design-text-token="title-md" class="font-title text-label-lg sm:text-title-md text-dark-on-surface">${text.label}</span>
+          <span data-design-text-token="body-md" class="hidden sm:inline font-body text-body-md text-dark-on-surface-variant text-pretty">${text.tip}</span>
         </button>
-      `).join("");
+      `;
+      }).join("");
     }
 
     function previewTip(id) {
       const meta = sectionsMeta.find(s => s.id === id);
       if (!meta || activeSection) return;
-      document.getElementById("mascotTopic").textContent = meta.label;
-      document.getElementById("mascotSpeech").textContent = meta.tip;
+      const text = getSectionText(id);
+      document.getElementById("mascotTopic").textContent = text.label;
+      document.getElementById("mascotSpeech").textContent = text.tip;
     }
 
     function start() {
@@ -836,21 +963,60 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       try {
         localStorage.setItem(ROOMS_STORAGE_KEY, JSON.stringify(rooms.slice(0, MAX_ROOMS)));
       } catch (e) {}
+      renderActiveRoomSummary();
+    }
+
+    function renderActiveRoomSummary() {
+      const el = document.getElementById("activeRoomSummary");
+      if (!el) return;
+      const rooms = loadRooms();
+      const mods = loadModules();
+      const activeModCount = Object.keys(BOT_MODULES).filter(k => mods[k] !== false).length;
+      const totalMods = Object.keys(BOT_MODULES).length;
+      const t = uiTranslations[currentLang] || uiTranslations.es;
+
+      if (rooms.length === 0) {
+        el.classList.add("hidden");
+        el.innerHTML = "";
+        return;
+      }
+
+      el.classList.remove("hidden");
+      const names = rooms.map(r => `<span class="inline-flex items-center gap-1 px-gutter-sm py-0.5 rounded-full bg-dark-surface-container-high border border-dark-outline-variant font-label text-label-sm text-dark-on-surface">${escapeHtml(r.name)}</span>`).join("");
+      el.innerHTML = `
+        <div class="flex flex-col gap-gutter-xs min-w-0">
+          <div class="flex flex-wrap items-center gap-gutter-xs">
+            <span class="w-2 h-2 rounded-full bg-dark-tertiary shrink-0" aria-hidden="true"></span>
+            <span class="font-label text-label-sm text-dark-tertiary">${t.roomSummaryLabel || "Salas añadidas"} (${rooms.length}/${MAX_ROOMS})</span>
+            <span class="font-label text-label-sm text-dark-outline">· ${activeModCount}/${totalMods} ${t.modulesActiveLabel || "módulos activos"}</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-xs">${names}</div>
+        </div>
+        <button type="button" onclick="openPanel('welcome')" class="self-start sm:self-center inline-flex items-center gap-gutter-xs rounded-full bg-dark-surface-container-high border border-dark-outline-variant px-gutter-md py-gutter-xs text-dark-on-surface font-label text-label-sm hover:border-dark-primary hover:text-dark-primary shrink-0">
+          <span class="material-symbols-outlined text-label-sm" aria-hidden="true">meeting_room</span>
+          <span>${t.manageRoomsBtn || "Gestionar salas"}</span>
+        </button>
+      `;
     }
 
     function openPanel(id) {
       activeSection = id;
       const meta = sectionsMeta.find(s => s.id === id);
+      const text = getSectionText(id);
       document.getElementById("dashboardGridView").classList.add("hidden");
       document.getElementById("panelDetailView").classList.remove("hidden");
       document.getElementById("panelContent").innerHTML = panels[id] || "";
       if (meta) {
-        document.getElementById("mascotTopic").textContent = meta.label;
-        document.getElementById("mascotSpeech").textContent = meta.tip;
-        document.getElementById("panelCategoryBadge").innerHTML = `<span class="material-symbols-outlined text-label-sm" aria-hidden="true">${meta.icon}</span><span>${meta.label}</span>`;
+        document.getElementById("mascotTopic").textContent = text.label;
+        document.getElementById("mascotSpeech").textContent = text.tip;
+        document.getElementById("panelCategoryBadge").innerHTML = `<span class="material-symbols-outlined text-label-sm" aria-hidden="true">${meta.icon}</span><span>${text.label}</span>`;
       }
+      renderModuleBar(id);
       if (id === "welcome") {
         renderRoomsUI();
+      }
+      if (id === "games") {
+        showGamePreview("!botella");
       }
       if (id === "language") {
         syncLanguagePanelUI();
@@ -866,6 +1032,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const t = uiTranslations[currentLang] || uiTranslations.es;
       document.getElementById("mascotTopic").textContent = t.mascotTopicHome;
       document.getElementById("mascotSpeech").textContent = t.mascotGreeting;
+      renderActiveRoomSummary();
       renderNavigation();
     }
 
@@ -939,6 +1106,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       if (!rooms[index]) return;
       selectedRoomIndex = index;
       renderRoomsUI();
+    }
+
+    const welcomeTemplates = {
+      chill: "¡Hola! Bienvenido/a a la sala. Ponte cómodo/a, respeta a todos y disfruta la música.",
+      games: "¡Bienvenido/a! Aquí jugamos con KAI BOT: escribe !botella, !trivia o !dados en el chat para empezar.",
+      night: "¡Buenas noches! Entraste a la sala nocturna. Usa !help para ver los comandos y pasar un buen rato."
+    };
+
+    function applyWelcomeTemplate(key) {
+      const input = document.getElementById("welcomeMessageInput");
+      if (!input || !welcomeTemplates[key]) return;
+      input.value = welcomeTemplates[key];
+      updateWelcomePreview();
+      showToast("Plantilla aplicada");
     }
 
     function removeRoom(index) {
@@ -1051,20 +1232,72 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       input.remove();
     }
 
+    function sharePanel() {
+      const shareUrl = "https://imvu-hub.github.io/kai-bot-panel/";
+      if (navigator.share) {
+        navigator.share({
+          title: "KAI BOT — Panel de control",
+          text: "Usa KAI BOT en tu sala de IMVU desde este panel:",
+          url: shareUrl
+        }).catch(() => {});
+        return;
+      }
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(shareUrl).then(() => showToast("Enlace del panel copiado")).catch(() => fallbackCopy(shareUrl));
+      } else {
+        fallbackCopy(shareUrl);
+      }
+    }
+
     const gamePreviewReplies = {
       "!botella": "La botella giró y señaló a @Alex. Reto: cuenta cuál fue tu mejor momento en IMVU esta semana.",
       "!trivia": "Pregunta de trivia: ¿Cuál es el planeta más grande del sistema solar? Responde en el chat.",
       "!dados": "Tiraste los dados y sacaste un 5 y un 6 (total: 11). ¡Buena tirada!",
       "!quien": "Según la sala, @Luna tiene más probabilidades de quedarse despierta hasta las 4 a.m.",
-      "!suerte": "Tu nivel de suerte en esta ronda es del 87 %. Todo apunta a que hoy ganas."
+      "!suerte": "Tu nivel de suerte en esta ronda es del 87 %. Todo apunta a que hoy ganas.",
+      "!ship": "Compatibilidad entre @Alex y @Luna: 88 %. Buena química para compartir sala y música."
     };
+
+    function filterGames(cat) {
+      const list = document.getElementById("gamesList");
+      if (!list) return;
+      const items = [...list.querySelectorAll(".command-item")];
+      items.forEach(item => {
+        const match = cat === "all" || item.getAttribute("data-game-cat") === cat;
+        item.style.display = match ? "" : "none";
+      });
+      document.querySelectorAll(".game-filter-btn").forEach(btn => {
+        const isActive = btn.getAttribute("data-game-filter") === cat;
+        btn.classList.toggle("bg-dark-secondary-container", isActive);
+        btn.classList.toggle("border-dark-primary", isActive);
+        btn.classList.toggle("text-dark-on-secondary-container", isActive);
+        btn.classList.toggle("bg-dark-surface-container-high", !isActive);
+        btn.classList.toggle("border-dark-outline-variant", !isActive);
+        btn.classList.toggle("text-dark-on-surface", !isActive);
+      });
+    }
+
+    function openLanguageFromHeader() {
+      document.getElementById("home").classList.add("hidden");
+      document.getElementById("workspace").classList.remove("hidden");
+      openPanel("language");
+    }
 
     function showGamePreview(cmd) {
       const userCmdEl = document.getElementById("previewUserCmd");
       const botReplyEl = document.getElementById("previewBotReply");
       if (!userCmdEl || !botReplyEl) return;
       userCmdEl.textContent = cmd;
-      botReplyEl.textContent = gamePreviewReplies[cmd] || "KAI BOT responderá aquí cuando ejecutes este comando en la sala.";
+      const gamesActive = loadModules().games !== false;
+      if (gamesActive) {
+        botReplyEl.textContent = gamePreviewReplies[cmd] || "KAI BOT responderá aquí cuando ejecutes este comando en la sala.";
+        botReplyEl.classList.remove("text-dark-outline", "italic");
+        botReplyEl.classList.add("text-dark-on-surface");
+      } else {
+        botReplyEl.textContent = "(Sin respuesta: el panel Juegos está desactivado y el bot no leerá este comando.)";
+        botReplyEl.classList.remove("text-dark-on-surface");
+        botReplyEl.classList.add("text-dark-outline", "italic");
+      }
 
       document.querySelectorAll(".preview-cmd-btn").forEach(btn => {
         const isActive = btn.getAttribute("data-preview-cmd") === cmd;
@@ -1099,102 +1332,301 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
     })();
 
+    const flagSVGs = {
+      es: '<svg viewBox="0 0 20 14" class="w-full h-full" aria-hidden="true"><rect width="20" height="14" fill="#C60B1E"/><rect y="3.5" width="20" height="7" fill="#FFC400"/></svg>',
+      "es-ES": '<svg viewBox="0 0 20 14" class="w-full h-full" aria-hidden="true"><rect width="20" height="14" fill="#AA151B"/><rect y="3.5" width="20" height="7" fill="#F1BF00"/></svg>',
+      "es-DO": '<svg viewBox="0 0 20 14" class="w-full h-full" aria-hidden="true"><rect width="20" height="14" fill="#FFFFFF"/><rect width="8.5" height="5.5" fill="#002D62"/><rect x="11.5" width="8.5" height="5.5" fill="#CE1126"/><rect y="8.5" width="8.5" height="5.5" fill="#CE1126"/><rect x="11.5" y="8.5" width="8.5" height="5.5" fill="#002D62"/></svg>',
+      "es-MX": '<svg viewBox="0 0 20 14" class="w-full h-full" aria-hidden="true"><rect width="6.7" height="14" fill="#006847"/><rect x="6.7" width="6.6" height="14" fill="#FFFFFF"/><rect x="13.3" width="6.7" height="14" fill="#CE1126"/><circle cx="10" cy="7" r="1.4" fill="#8C6239"/></svg>',
+      "es-AR": '<svg viewBox="0 0 20 14" class="w-full h-full" aria-hidden="true"><rect width="20" height="4.7" fill="#74ACDF"/><rect y="4.7" width="20" height="4.6" fill="#FFFFFF"/><rect y="9.3" width="20" height="4.7" fill="#74ACDF"/><circle cx="10" cy="7" r="1.5" fill="#F6B40E"/></svg>',
+      en: '<svg viewBox="0 0 20 14" class="w-full h-full" aria-hidden="true"><rect width="20" height="14" fill="#B22234"/><rect y="2" width="20" height="2" fill="#FFFFFF"/><rect y="6" width="20" height="2" fill="#FFFFFF"/><rect y="10" width="20" height="2" fill="#FFFFFF"/><rect width="9" height="8" fill="#3C3B6E"/></svg>',
+      pt: '<svg viewBox="0 0 20 14" class="w-full h-full" aria-hidden="true"><rect width="20" height="14" fill="#009C3B"/><polygon points="10,1.5 18.5,7 10,12.5 1.5,7" fill="#FFDF00"/><circle cx="10" cy="7" r="2.6" fill="#002776"/></svg>'
+    };
+
     const uiTranslations = {
       es: {
         name: "Español (Neutro)",
+        code: "ES",
+        headerStatus: "Panel disponible",
+        navHome: "Inicio",
+        navOpen: "Abrir panel",
+        heroBadge: "Panel oficial: KAI BOT",
+        heroCta: "Explorar el panel",
+        heroAddBot: "Agregar al bot en IMVU",
+        heroMascotGreeting: "Hola, soy KAI",
+        sidebarTitle: "Secciones",
+        sidebarViewAll: "Ver todas",
+        mascotGuide: "Guía de KAI",
         mascotTopicHome: "Panel general",
         mascotGreeting: "¡Bienvenido al panel de KAI BOT! Selecciona cualquier tarjeta o sección y te explicaré exactamente para qué sirve.",
         dashboardTitle: "Panel de funciones",
         dashboardSubtitle: "Elige una categoría para ver sus detalles, comandos y consejos.",
+        sharePanel: "Compartir panel",
         quickCommands: "Comandos rápidos",
         backToMenu: "Volver al panel",
+        roomSummaryLabel: "Salas añadidas",
+        modulesActiveLabel: "módulos activos",
+        manageRoomsBtn: "Gestionar salas",
         activeLabel: "Idioma activo: Español (Neutro).",
         preview: "¡Bienvenido al panel de KAI BOT! Elige una categoría para ver sus detalles, comandos y consejos."
       },
       "es-DO": {
         name: "Español - Dominicano",
+        code: "DO",
+        headerStatus: "Panel listo",
+        navHome: "Inicio",
+        navOpen: "Abrir panel",
+        heroBadge: "Panel oficial: KAI BOT",
+        heroCta: "Chequear el panel",
+        heroAddBot: "Agregar al bot en IMVU",
+        heroMascotGreeting: "¡Qué lo qué! Soy KAI",
+        sidebarTitle: "Secciones",
+        sidebarViewAll: "Ver todas",
+        mascotGuide: "Guía de KAI",
         mascotTopicHome: "Panel principal",
         mascotGreeting: "¡Qué lo qué! Bienvenido al panel de KAI BOT. Elige cualquier tarjeta o sección y te explico de una vez para qué sirve.",
         dashboardTitle: "Panel de funciones",
         dashboardSubtitle: "Dale a cualquier categoría para chequear sus detalles, comandos y trucos.",
+        sharePanel: "Compartir panel",
         quickCommands: "Comandos de una vez",
         backToMenu: "Volver pa' atrás",
+        roomSummaryLabel: "Salas agregadas",
+        modulesActiveLabel: "módulos activos",
+        manageRoomsBtn: "Ver salas",
         activeLabel: "Idioma activo: Español - Dominicano.",
-        preview: "¡Qué lo qué! Dale a cualquier categoría para chequear sus detalles, comandos y trucos."
+        preview: "¡Qué lo qué! Dale a cualquier categoría para chequear sus detalles, comandos y trucos.",
+        sections: {
+          welcome: { label: "Bienvenida", tip: "Aquí agregas a KAI BOT en IMVU y guardas hasta 4 salas con su mensaje de bienvenida." },
+          games: { label: "Juegos", tip: "Chequea los 12 juegos para animar tu sala. Copia cualquier comando de una vez." },
+          commands: { label: "Comandos", tip: "Busca rápido los comandos generales sin tener que aprendértelos." },
+          language: { label: "Idioma", tip: "Cambia cómo se lee la página. Esto no cambia cómo escribe el bot en IMVU." }
+        }
       },
       "es-MX": {
         name: "Español - Mexicano",
+        code: "MX",
+        headerStatus: "Panel disponible",
+        navHome: "Inicio",
+        navOpen: "Abrir panel",
+        heroBadge: "Panel oficial: KAI BOT",
+        heroCta: "Explorar el panel",
+        heroAddBot: "Agregar al bot en IMVU",
+        heroMascotGreeting: "¡Qué onda! Soy KAI",
+        sidebarTitle: "Secciones",
+        sidebarViewAll: "Ver todas",
+        mascotGuide: "Guía de KAI",
         mascotTopicHome: "Panel principal",
         mascotGreeting: "¡Qué onda! Bienvenido al panel de KAI BOT. Escoge cualquier tarjeta o sección y te explico rápido para qué sirve.",
         dashboardTitle: "Panel de funciones",
         dashboardSubtitle: "Elige una categoría para ver sus detalles, comandos y tips.",
+        sharePanel: "Compartir panel",
         quickCommands: "Comandos rápidos",
         backToMenu: "Regresar al panel",
+        roomSummaryLabel: "Salas añadidas",
+        modulesActiveLabel: "módulos activos",
+        manageRoomsBtn: "Gestionar salas",
         activeLabel: "Idioma activo: Español - Mexicano.",
-        preview: "¡Qué onda! Escoge una categoría para checar sus detalles, comandos y tips."
+        preview: "¡Qué onda! Escoge una categoría para checar sus detalles, comandos y tips.",
+        sections: {
+          welcome: { label: "Bienvenida", tip: "Aquí agregas a KAI BOT en IMVU y armas hasta 4 salas con su mensaje de bienvenida." },
+          games: { label: "Juegos", tip: "Checa los 12 juegos para animar tu sala. Dale a copiar y úsalos en el chat." },
+          commands: { label: "Comandos", tip: "Usa el buscador para encontrar cualquier comando en corto." },
+          language: { label: "Idioma", tip: "Elige cómo quieres leer la página. El bot en IMVU no cambia su idioma." }
+        }
       },
       "es-AR": {
         name: "Español - Argentino",
+        code: "AR",
+        headerStatus: "Panel disponible",
+        navHome: "Inicio",
+        navOpen: "Abrir panel",
+        heroBadge: "Panel oficial: KAI BOT",
+        heroCta: "Explorar el panel",
+        heroAddBot: "Agregar al bot en IMVU",
+        heroMascotGreeting: "¡Buenas! Soy KAI",
+        sidebarTitle: "Secciones",
+        sidebarViewAll: "Ver todas",
+        mascotGuide: "Guía de KAI",
         mascotTopicHome: "Panel principal",
         mascotGreeting: "¡Buenas! Bienvenido al panel de KAI BOT. Elegí cualquier tarjeta o sección y te cuento al toque para qué sirve.",
         dashboardTitle: "Panel de funciones",
         dashboardSubtitle: "Elegí una categoría para ver sus detalles, comandos y consejos.",
+        sharePanel: "Compartir panel",
         quickCommands: "Comandos al toque",
         backToMenu: "Volver al panel",
+        roomSummaryLabel: "Salas agregadas",
+        modulesActiveLabel: "módulos activos",
+        manageRoomsBtn: "Gestionar salas",
         activeLabel: "Idioma activo: Español - Argentino.",
-        preview: "¡Buenas! Elegí cualquier categoría para ver sus detalles, comandos y consejos al toque."
+        preview: "¡Buenas! Elegí cualquier categoría para ver sus detalles, comandos y consejos al toque.",
+        sections: {
+          welcome: { label: "Bienvenida", tip: "Acá agregás a KAI BOT en IMVU y preparás hasta 4 salas con su mensaje de bienvenida." },
+          games: { label: "Juegos", tip: "Mirá los 12 juegos para animar tu sala. Copiá cualquier comando al toque." },
+          commands: { label: "Comandos", tip: "Buscá al toque los comandos generales sin tener que memorizarlos." },
+          language: { label: "Idioma", tip: "Elegí cómo leer la página. Esto no cambia cómo escribe el bot en IMVU." }
+        }
       },
       "es-ES": {
         name: "Español - España",
+        code: "ES",
+        headerStatus: "Panel disponible",
+        navHome: "Inicio",
+        navOpen: "Abrir panel",
+        heroBadge: "Panel oficial: KAI BOT",
+        heroCta: "Echar un vistazo al panel",
+        heroAddBot: "Añadir al bot en IMVU",
+        heroMascotGreeting: "¡Buenas! Soy KAI",
+        sidebarTitle: "Secciones",
+        sidebarViewAll: "Ver todas",
+        mascotGuide: "Guía de KAI",
         mascotTopicHome: "Panel general",
-        mascotGreeting: "¡Buenas! Bienvenido al panel de KAI BOT. Elige cualquier tarjeta o sección y te explico enseguida para qué sirve.",
+        mascotGreeting: "¡Buenas! Bienvenido al panel de KAI BOT. Escoge cualquier tarjeta o sección desde el móvil o el ordenador y te cuento enseguida para qué sirve.",
         dashboardTitle: "Panel de funciones",
-        dashboardSubtitle: "Escoge una categoría para ver sus detalles, comandos y consejos.",
+        dashboardSubtitle: "Vale, elige una categoría para ver sus detalles, comandos y consejos.",
+        sharePanel: "Compartir panel",
         quickCommands: "Comandos rápidos",
         backToMenu: "Volver al panel",
+        roomSummaryLabel: "Salas añadidas",
+        modulesActiveLabel: "módulos activos",
+        manageRoomsBtn: "Gestionar salas",
         activeLabel: "Idioma activo: Español - España.",
-        preview: "¡Buenas! Escoge una categoría para ver sus detalles, comandos y consejos enseguida."
+        preview: "¡Buenas! Echa un vistazo a las categorías y dale caña al panel desde el móvil o el ordenador.",
+        sections: {
+          welcome: { label: "Bienvenida", tip: "Aquí añades a KAI BOT en IMVU y dejas listas hasta 4 salas con su saludo." },
+          games: { label: "Juegos", tip: "Echa un vistazo a los 12 juegos para animar la sala. Copia el comando y dale caña." },
+          commands: { label: "Comandos", tip: "Encuentra enseguida cualquier comando general con el buscador." },
+          language: { label: "Idioma", tip: "Elige cómo se muestra la web; el bot en IMVU sigue escribiendo igual." }
+        }
       },
       en: {
         name: "English",
+        code: "EN",
+        headerStatus: "Panel online",
+        navHome: "Home",
+        navOpen: "Open panel",
+        heroBadge: "Official panel: KAI BOT",
+        heroCta: "Explore panel",
+        heroAddBot: "Add bot on IMVU",
+        heroMascotGreeting: "Hi, I'm KAI",
+        sidebarTitle: "Sections",
+        sidebarViewAll: "View all",
+        mascotGuide: "KAI Guide",
         mascotTopicHome: "Main panel",
         mascotGreeting: "Welcome to the KAI BOT panel! Pick any card or section and I'll explain what it does.",
         dashboardTitle: "Features panel",
         dashboardSubtitle: "Choose a category to view its details, commands, and tips.",
+        sharePanel: "Share panel",
         quickCommands: "Quick commands",
         backToMenu: "Back to panel",
+        roomSummaryLabel: "Added rooms",
+        modulesActiveLabel: "active modules",
+        manageRoomsBtn: "Manage rooms",
         activeLabel: "Active language: English.",
-        preview: "Welcome to the KAI BOT panel! Choose a category to view its details, commands, and tips."
+        preview: "Welcome to the KAI BOT panel! Choose a category to view its details, commands, and tips.",
+        sections: {
+          welcome: { label: "Welcome", tip: "Add KAI BOT on IMVU and save up to 4 rooms with custom welcome messages." },
+          games: { label: "Games", tip: "Browse 12 games to liven up your room. Copy any command in one tap." },
+          commands: { label: "Commands", tip: "Search general commands without having to memorize them." },
+          language: { label: "Language", tip: "Switch the web interface language without changing how the bot types on IMVU." },
+          status: { label: "Status", tip: "See what works in the web panel now and what depends on IMVU integration." },
+          help: { label: "Help", tip: "Follow three quick steps or join our Discord server for support." },
+          news: { label: "Updates", tip: "Check recent panel improvements, new games, and tools." },
+          notifications: { label: "Notifications", tip: "Review helpful system notices and quick tips." },
+          guide: { label: "Quick guide", tip: "Four easy steps to set up your room and start playing." },
+          ranking: { label: "Ranking", tip: "Player leaderboards will appear here once connected." },
+          rules: { label: "Rules", tip: "Basic room guidelines to keep things fun and respectful." },
+          faq: { label: "FAQ", tip: "Clear answers about the web panel, mobile support, and IMVU." },
+          profile: { label: "Bot profile", tip: "Official KAI BOT card with IMVU and Discord links." }
+        }
       },
       pt: {
         name: "Português",
+        code: "PT",
+        headerStatus: "Painel disponível",
+        navHome: "Início",
+        navOpen: "Abrir painel",
+        heroBadge: "Painel oficial: KAI BOT",
+        heroCta: "Explorar painel",
+        heroAddBot: "Adicionar bot no IMVU",
+        heroMascotGreeting: "Olá, eu sou o KAI",
+        sidebarTitle: "Seções",
+        sidebarViewAll: "Ver todas",
+        mascotGuide: "Guia do KAI",
         mascotTopicHome: "Painel geral",
         mascotGreeting: "Bem-vindo ao painel do KAI BOT! Escolha qualquer cartão ou seção e eu explico para que serve.",
         dashboardTitle: "Painel de funções",
         dashboardSubtitle: "Escolha uma categoria para ver detalhes, comandos e dicas.",
+        sharePanel: "Compartilhar painel",
         quickCommands: "Comandos rápidos",
         backToMenu: "Voltar ao painel",
+        roomSummaryLabel: "Salas adicionadas",
+        modulesActiveLabel: "módulos ativos",
+        manageRoomsBtn: "Gerenciar salas",
         activeLabel: "Idioma ativo: Português.",
-        preview: "Bem-vindo ao painel do KAI BOT! Escolha uma categoria para ver detalhes, comandos e dicas."
+        preview: "Bem-vindo ao painel do KAI BOT! Escolha uma categoria para ver detalhes, comandos e dicas.",
+        sections: {
+          welcome: { label: "Boas-vindas", tip: "Adicione o KAI BOT no IMVU e salve até 4 salas com mensagens personalizadas." },
+          games: { label: "Jogos", tip: "Veja 12 jogos para animar sua sala. Copie qualquer comando com um toque." },
+          commands: { label: "Comandos", tip: "Pesquise comandos gerais rapidamente sem precisar decorar." },
+          language: { label: "Idioma", tip: "Mude o idioma da página sem alterar como o bot escreve no IMVU." },
+          status: { label: "Status", tip: "Veja o que está ativo no painel web e o que depende da integração no IMVU." },
+          help: { label: "Ajuda", tip: "Siga três passos simples ou entre no nosso servidor do Discord." },
+          news: { label: "Novidades", tip: "Confira melhorias recentes do painel e novos jogos." },
+          notifications: { label: "Notificações", tip: "Veja avisos informativos e dicas úteis do painel." },
+          guide: { label: "Guia rápido", tip: "Quatro passos fáceis para configurar sua sala e começar a jogar." },
+          ranking: { label: "Ranking", tip: "As pontuações reais aparecerão aqui quando conectadas." },
+          rules: { label: "Regras", tip: "Regras básicas para manter a sala divertida e respeitosa." },
+          faq: { label: "Perguntas frequentes", tip: "Respostas diretas sobre o painel web, celular e IMVU." },
+          profile: { label: "Perfil do bot", tip: "Ficha oficial do KAI BOT com links do IMVU e Discord." }
+        }
       }
     };
 
     function applyPageLanguage(lang) {
-      const t = uiTranslations[lang] || uiTranslations.es;
-      const dt = document.getElementById("dashboardTitle");
-      const ds = document.getElementById("dashboardSubtitle");
-      const qc = document.getElementById("quickCommandsLabel");
-      const bm = document.getElementById("backToMenuLabel");
-      if (dt) dt.textContent = t.dashboardTitle;
-      if (ds) ds.textContent = t.dashboardSubtitle;
-      if (qc) qc.textContent = t.quickCommands;
-      if (bm) bm.textContent = t.backToMenu;
+      const key = uiTranslations[lang] ? lang : "es";
+      const t = uiTranslations[key];
+      const mapText = [
+        ["headerStatusText", t.headerStatus],
+        ["navHomeLabel", t.navHome],
+        ["navOpenLabel", t.navOpen],
+        ["heroBadgeText", t.heroBadge],
+        ["heroCtaLabel", t.heroCta],
+        ["heroAddBotLabel", t.heroAddBot],
+        ["heroMascotGreeting", t.heroMascotGreeting],
+        ["sidebarTitle", t.sidebarTitle],
+        ["sidebarViewAll", t.sidebarViewAll],
+        ["mascotGuideBadge", t.mascotGuide],
+        ["dashboardTitle", t.dashboardTitle],
+        ["dashboardSubtitle", t.dashboardSubtitle],
+        ["sharePanelLabel", t.sharePanel],
+        ["quickCommandsLabel", t.quickCommands],
+        ["backToMenuLabel", t.backToMenu]
+      ];
+      mapText.forEach(([id, val]) => {
+        const el = document.getElementById(id);
+        if (el && val) el.textContent = val;
+      });
+
+      const flagIcon = document.getElementById("headerFlagIcon");
+      const flagCode = document.getElementById("headerLangCode");
+      if (flagIcon) flagIcon.innerHTML = flagSVGs[key] || flagSVGs.es;
+      if (flagCode) flagCode.textContent = t.code || "ES";
+
       if (!activeSection) {
         const mt = document.getElementById("mascotTopic");
         const ms = document.getElementById("mascotSpeech");
         if (mt) mt.textContent = t.mascotTopicHome;
         if (ms) ms.textContent = t.mascotGreeting;
+      } else {
+        const text = getSectionText(activeSection);
+        const mt = document.getElementById("mascotTopic");
+        const ms = document.getElementById("mascotSpeech");
+        const badge = document.getElementById("panelCategoryBadge");
+        if (mt) mt.textContent = text.label;
+        if (ms) ms.textContent = text.tip;
+        if (badge) badge.innerHTML = `<span class="material-symbols-outlined text-label-sm" aria-hidden="true">${text.icon}</span><span>${text.label}</span>`;
       }
+      renderNavigation();
+      renderActiveRoomSummary();
     }
 
     function syncLanguagePanelUI() {
@@ -1242,6 +1674,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     renderNavigation();
     applyPageLanguage(currentLang);
+    renderActiveRoomSummary();
   </script>
 
 
