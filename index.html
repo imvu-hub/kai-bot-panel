@@ -167,6 +167,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
     }
   </style>
+<script>
+if (localStorage.getItem('sb-ugbzjnoqirwcqmnalapy-auth-token') || /[?#&](code|access_token)=/.test(location.href)) {
+  document.documentElement.classList.add('kai-sesion');
+}
+</script>
+<style>
+.kai-sesion #authGate { display: none !important; }
+.kai-sesion #home { display: block !important; }
+</style>
 </head>
 <body class="bg-dark-surface text-dark-on-surface font-body antialiased selection:bg-dark-primary-container selection:text-dark-on-primary-container">
   <div class="min-h-[1024px] flex flex-col bg-dark-surface pb-24" data-stitch-vh="min-h-[1024px]===min-h-screen">
