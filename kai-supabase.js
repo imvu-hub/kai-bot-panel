@@ -23,7 +23,7 @@ window.loadModules = () => Object.fromEntries(Object.entries(COL).map(
   ([k, c]) => [k, !salas.length || salas.some((s) => s[c])]));
 
 function pintar() {
-  if (activeSection === 'welcome') renderRoomsUI();
+  if (activeSection === 'rooms') renderRoomsUI();
   if (activeSection) renderModuleBar(activeSection);
   renderNavigation();
   renderActiveRoomSummary();
@@ -36,24 +36,105 @@ async function cargar() {
   pintar();
 }
 
-// Interruptores independientes por sala
-window.renderModuleBar = (panel) => {
-  const bar = document.getElementById('panelModuleBar');
-  const col = COL[panel];
-  bar.classList.toggle('hidden', !col);
-  if (!col) return;
-  bar.innerHTML = salas.length ? '<div class="flex flex-col gap-gutter-sm w-full">' +
-    salas.map((s) => `<button type="button" onclick="toggleRoomModule('${s.id}','${col}')"
-      class="rounded-full border border-dark-outline-variant px-gutter-md py-gutter-xs font-label text-label-lg">
-      Sala ${s.id}: ${s[col] ? 'Activado' : 'Desactivado'}</button>`).join('') + '</div>'
-    : '<span class="font-label text-label-sm">Añade una sala para activar este módulo.</span>';
+// Sin botones de acceso dentro del panel
+document.getElementById('authConnectBar').classList.add('!hidden');
+// Los interruptores ahora están dentro de cada sala
+window.renderModuleBar = () => document.getElementById('panelModuleBar').classList.add('hidden');
+
+sectionsMeta.splice(1, 0, { id: 'rooms', label: 'Tus salas', icon: 'meeting_room',
+  tip: '1) Pega el ID o enlace de tu sala y toca Añadir sala (máximo 4). 2) Cada sala tiene su propio cuadro. 3) Elige una plantilla o escribe tu mensaje y toca Guardar. 4) Activa o apaga cada función.' });
+
+const caja = 'rounded-md bg-dark-surface-container-low border border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-sm';
+const boton = 'rounded-full border border-dark-outline-variant px-gutter-md py-gutter-xs font-label text-label-sm';
+const principal = 'rounded-full bg-dark-primary text-dark-on-primary px-gutter-lg py-gutter-sm font-label text-label-lg';
+const campo = 'w-full rounded-DEFAULT bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface';
+const titulo = 'font-headline text-headline-md text-dark-on-surface';
+
+panels.rooms = `<div class="flex flex-col gap-gutter-md">
+  <h2 class="${titulo}">Tus salas añadidas</h2>
+  <div class="${caja}">
+    <input id="roomInput" placeholder="ID o enlace de tu sala" class="${campo}">
+    <button id="roomAddBtn" type="button" onclick="checkRoom()" class="${principal}">Añadir sala</button>
+    <p id="roomMessage" class="font-label text-label-sm"></p>
+  </div>
+  <div id="salasLista" class="flex flex-col gap-gutter-md"></div>
+</div>`;
+
+panels.welcome = `<div class="flex flex-col gap-gutter-md">
+  <h2 class="${titulo}">Bienvenida</h2>
+  <p>Agrega a KAI BOT como amigo y luego configura tus salas.</p>
+  <a href="${botProfile}" target="_blank" rel="noopener" class="${principal} text-center">Agregar como amigo al bot</a>
+  <button type="button" onclick="openPanel('rooms')" class="${boton}">Ir a Tus salas</button>
+</div>`;
+
+const borradores = {};
+const NOMBRES = { chill: 'Sala chill', games: 'Sala de juegos', night: 'Ambiente nocturno' };
+
+function tarjeta(s, n) {
+  const d = document.createElement('article');
+  d.className = caja;
+  d.innerHTML = `<h3 class="font-title text-title-md text-dark-on-surface">Sala ${n}: ${s.id}</h3>
+    <span class="font-label text-label-sm">${s.aprobada ? 'Activa' : 'Pendiente de aprobación'}</span>
+    <div data-mod class="flex flex-wrap gap-gutter-xs"></div>
+    <span class="font-label text-label-lg">Editar mensaje de bienvenida</span>
+    <div data-pla class="flex flex-wrap gap-gutter-xs"></div>
+    <textarea rows="4" maxlength="300" placeholder="Escribe el saludo de esta sala" class="${campo}"></textarea>
+    <button type="button" data-ok class="${principal}">Guardar mensaje</button>
+    <button type="button" data-del class="${boton}">Quitar sala</button>`;
+  const texto = d.querySelector('textarea');
+  texto.value = borradores[s.id] ?? s.welcome ?? '';
+  texto.oninput = () => { borradores[s.id] = texto.value; };
+  const nuevo = (en, t, f) => {
+    const b = Object.assign(document.createElement('button'), { type: 'button', textContent: t, className: boton });
+    b.onclick = () => f(b);
+    d.querySelector(en).append(b);
+    return b;
+  };
+  for (const [k, t] of Object.entries(NOMBRES)) {
+    nuevo('[data-pla]', t, () => { texto.value = welcomeTemplates[k]; texto.oninput(); });
+  }
+  for (const [col, t] of [['bienvenida', 'Bienvenida'], ['juegos', 'Juegos'], ['comandos', 'Comandos']]) {
+    const etiqueta = () => `${t}: ${s[col] ? 'Activado' : 'Apagado'}`;
+    nuevo('[data-mod]', etiqueta(), async (b) => {
+      const { error } = await db.from('salas').update({ [col]: !s[col] }).eq('id', s.id);
+      if (error) return showToast('No se pudo guardar');
+      s[col] = !s[col];
+      b.textContent = etiqueta();
+    });
+  }
+  d.querySelector('[data-ok]').onclick = async () => {
+    const welcome = texto.value.trim() || null;
+    const { error } = await db.from('salas').update({ welcome }).eq('id', s.id);
+    if (error) return showToast('No se pudo guardar');
+    s.welcome = welcome;
+    delete borradores[s.id];
+    showToast(`Sala ${n}: mensaje guardado`);
+  };
+  d.querySelector('[data-del]').onclick = async () => {
+    if (!confirm(`¿Quitar la Sala ${n} y su ranking?`)) return;
+    const { error } = await db.from('salas').delete().eq('id', s.id);
+    if (error) return showToast('No se pudo quitar');
+    delete borradores[s.id];
+    await cargar();
+  };
+  return d;
+}
+
+window.renderRoomsUI = () => {
+  const lista = document.getElementById('salasLista');
+  if (!lista) return;
+  document.getElementById('roomAddBtn').disabled = salas.length >= 4;
+  lista.replaceChildren(...salas.map((s, i) => tarjeta(s, i + 1)));
+  if (!salas.length) lista.textContent = 'Todavía no has añadido ninguna sala.';
 };
 
-window.toggleRoomModule = async (id, col) => {
-  const s = salas.find((x) => x.id === id);
-  const { error } = await db.from('salas').update({ [col]: !s[col] }).eq('id', id);
-  if (error) return showToast('No se pudo guardar');
-  await cargar();
+const abrir = window.openPanel;
+window.openPanel = (id) => { abrir(id); if (id === 'rooms') renderRoomsUI(); };
+const resumen = window.renderActiveRoomSummary;
+window.renderActiveRoomSummary = () => {
+  resumen();
+  const b = document.querySelector('#activeRoomSummary button');
+  if (b) b.onclick = () => openPanel('rooms');
 };
 
 window.checkRoom = async () => {
@@ -68,27 +149,7 @@ window.checkRoom = async () => {
   if (error) return decir('No se pudo añadir la sala');
   input.value = '';
   await cargar();
-  selectedRoomIndex = salas.findIndex((s) => s.id === id);
-  renderRoomsUI();
   decir('Sala añadida. Pendiente de aprobación.');
-};
-
-window.removeRoom = async (i) => {
-  const { error } = await db.from('salas').delete().eq('id', salas[i].id);
-  if (error) return showToast('No se pudo eliminar');
-  selectedRoomIndex = null;
-  await cargar();
-  showToast('Sala eliminada');
-};
-
-window.saveWelcomeMessage = async () => {
-  const s = salas[selectedRoomIndex];
-  if (!s) return;
-  const welcome = document.getElementById('welcomeMessageInput').value.trim().slice(0, 300) || null;
-  const { error } = await db.from('salas').update({ welcome }).eq('id', s.id);
-  if (error) return showToast('No se pudo guardar');
-  await cargar();
-  showToast('Mensaje de bienvenida guardado');
 };
 
 db.auth.onAuthStateChange((_e, nueva) => setTimeout(() => {
