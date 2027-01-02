@@ -70,7 +70,7 @@ panels.rooms = `<div class="flex flex-col gap-gutter-md">
   <h2 class="${titulo}">Tus salas</h2>
   <a href="${botProfile}" target="_blank" rel="noopener" class="${boton} text-center">Agregar como amigo al bot</a>
   <div id="salaForm" class="${caja}">
-    <input id="roomInput" placeholder="ID o enlace de tu sala" class="${campo}">
+    <input id="roomInput" placeholder="Enlace de tu sala de IMVU" class="${campo}">
     <button id="roomAddBtn" type="button" onclick="checkRoom()" class="${principal}">Añadir sala</button>
     <p id="roomMessage" class="font-label text-label-sm"></p>
   </div>
@@ -88,7 +88,11 @@ const NOVEDADES = [
   ['Cuentas en la nube', 'Acceso con Google o Discord y salas guardadas en tu cuenta.'],
   ['Nuevo diseño', 'Fondo rosa y morado, tarjetas redondeadas y mascota renovada.'],
   ['Privacidad', 'Nueva página de política de privacidad.'],
-  ['Ranking por sala', 'Cada sala tiene su propia clasificación.']
+  ['Ranking por sala', 'Cada sala tiene su propia clasificación.'],
+  ['Vista previa con nombre', 'Mira cómo queda el saludo antes de guardarlo.'],
+  ['Interruptor por juego', 'Apaga un juego sin apagar los demás. El bot lo aplicará cuando esté conectado.'],
+  ['Última conexión', 'Cada sala mostrará cuándo se vio al bot.'],
+  ['Salas verificadas', 'Solo se añaden enlaces de salas que existen en IMVU, con su nombre real.']
 ];
 panels.news = `<div class="flex flex-col gap-gutter-md">
   <h2 class="${titulo}">Novedades</h2>
@@ -135,19 +139,43 @@ function editor(sala) {
   sw.setAttribute('aria-pressed', sala[apartado]);
   sw.append(el('span', '', sala[apartado] ? 'ACTIVADO' : 'DESACTIVADO'), el('i'));
   d.append(el('p', 'font-label text-label-sm', sala[apartado] ? 'Toca el interruptor para apagarlo.' : 'El bot no usará esta función. Toca para activarla.'));
-  if (apartado === 'juegos') d.append(el('p', 'font-code text-code-md', JUEGOS));
+  if (apartado === 'juegos') {
+    const rejilla = el('div', 'grid grid-cols-2 gap-gutter-sm');
+    for (const juego of JUEGOS.split(' ')) {
+      const apagados = sala.juegos_off || [];
+      const on = !apagados.includes(juego);
+      const b = btn(`${juego} ${on ? 'ON' : 'OFF'}`, `kai-chip ${on ? 'on' : 'off'}`, async () => {
+        const actual = sala.juegos_off || [];
+        const juegos_off = actual.includes(juego) ? actual.filter((j) => j !== juego) : [...actual, juego];
+        const { error } = await db.from('salas').update({ juegos_off }).eq('id', sala.id);
+        if (error) return showToast('No se pudo guardar');
+        sala.juegos_off = juegos_off;
+        renderRoomsUI();
+      });
+      b.style.padding = '10px';
+      b.setAttribute('aria-pressed', on);
+      rejilla.append(b);
+    }
+    d.append(el('p', 'font-label text-label-sm', sala.juegos ? 'Toca un juego para apagarlo o activarlo.' : 'Todos los juegos están apagados por el interruptor general.'), rejilla);
+  }
   if (apartado === 'comandos') d.append(el('p', '', '!help muestra la lista de comandos activos en esta sala.'));
   if (apartado !== 'bienvenida') return d;
 
   const texto = el('textarea', campo);
   Object.assign(texto, { rows: 4, maxLength: 300, placeholder: 'Escribe el saludo de esta sala. {nombre} pone el nombre de quien entra.' });
   texto.value = borradores[sala.id] ?? sala.welcome ?? '';
-  texto.oninput = () => { borradores[sala.id] = texto.value; };
+  const previa = el('p', caja);
+  const verPrevia = () => {
+    const saludo = texto.value.trim() || '¡Hola! Bienvenido/a a la sala. Usa !help para ver los juegos de KAI BOT.';
+    previa.textContent = 'Vista previa: ' + saludo.replaceAll('{nombre}', 'Alex');
+  };
+  texto.oninput = () => { borradores[sala.id] = texto.value; verPrevia(); };
+  verPrevia();
   const plantillas = el('div', 'flex flex-wrap gap-gutter-xs');
   for (const [k, t] of Object.entries(NOMBRES)) {
     plantillas.append(btn(t, boton, () => { texto.value = welcomeTemplates[k]; texto.oninput(); }));
   }
-  d.append(plantillas, texto, btn('Guardar mensaje', principal, async () => {
+  d.append(plantillas, texto, btn('Añadir {nombre}', boton, () => { texto.setRangeText('{nombre}', texto.selectionStart, texto.selectionEnd, 'end'); texto.value = texto.value.slice(0, 300); texto.oninput(); }), previa, btn('Guardar mensaje', principal, async () => {
     const welcome = texto.value.trim() || null;
     const { error } = await db.from('salas').update({ welcome }).eq('id', sala.id);
     if (error) return showToast('No se pudo guardar');
@@ -189,6 +217,8 @@ function vistaSala(sala) {
     el('p', 'font-label text-label-sm', sala.aprobada ? 'Activa' : 'Pendiente de aprobación'),
     el('p', 'font-label text-label-lg', sala.bot_dentro ? '🟢 El bot está en tu sala'
       : sala.orden ? '🟡 Esperando al bot…' : '🔴 El bot no está en la sala'),
+    el('p', 'font-label text-label-sm', 'Última conexión del bot: ' + (sala.bot_visto
+      ? new Date(sala.bot_visto).toLocaleString('es', { dateStyle: 'short', timeStyle: 'short' }) : 'todavía nunca')),
     btn('Entrar bot', principal, () => ordenar(sala, 'entrar')),
     btn('Reiniciar bot', boton, () => ordenar(sala, 'reiniciar')),
     btn('Actualizar estado', boton, () => cargar()),
@@ -246,16 +276,21 @@ for (const n of ['start', 'openPanel', 'backToMenu', 'goHome', 'openLanguageFrom
   window[n] = conAnim(window[n]);
 }
 
+let comprobando = false;
 window.checkRoom = async () => {
+  if (comprobando) return;
   const input = document.getElementById('roomInput');
   const decir = (t) => { document.getElementById('roomMessage').textContent = t; showToast(t); };
-  const id = input.value.match(/\d+-\d+/)?.[0];
-  if (!id) return decir('Pega el ID de la sala, por ejemplo 12345-67');
+  const id = input.value.match(/imvu\.com\/(?:next\/)?chat\/room-(\d+-\d+)/i)?.[1];
+  if (!id) return decir('Pega el enlace de tu sala de IMVU');
   if (salas.some((s) => s.id === id)) return decir('Ya tienes esta sala');
-  const { error } = await db.from('salas').insert({ id });
-  if (error?.code === '23505') return decir('Esta sala ya está añadida por otro usuario');
-  if (error?.message.includes('MAX_SALAS')) return decir('Máximo 4 salas');
-  if (error) return decir('No se pudo añadir la sala');
+  comprobando = true;
+  document.getElementById('roomMessage').textContent = 'Comprobando la sala en IMVU…';
+  const { data, error } = await db.functions.invoke('anadir-sala', { body: { id } });
+  comprobando = false;
+  const AVISOS = { NO_EXISTE: 'Esa sala no existe en IMVU', DUPLICADA: 'Esta sala ya está añadida por otro usuario',
+    MAX: 'Máximo 4 salas', SESION: 'Inicia sesión otra vez', IMVU: 'No se pudo consultar IMVU. Inténtalo más tarde.' };
+  if (error || data?.error) return decir(AVISOS[data?.error] || 'No se pudo añadir la sala');
   input.value = '';
   await cargar();
   ir(id);
