@@ -128,6 +128,37 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       vertical-align: middle;
     }
     [hidden] { display: none !important; }
+    @keyframes kaiViewEnter {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.992);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    @keyframes kaiMascotPop {
+      from {
+        opacity: 0.65;
+        transform: translateY(4px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .kai-view-enter {
+      animation: kaiViewEnter 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .kai-mascot-pop {
+      animation: kaiMascotPop 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .kai-view-enter, .kai-mascot-pop {
+        animation: none !important;
+      }
+    }
   </style>
 </head>
 <body class="bg-dark-surface text-dark-on-surface font-body antialiased selection:bg-dark-primary-container selection:text-dark-on-primary-container">
@@ -167,8 +198,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span data-design-text-token="label-lg" class="hidden sm:inline text-label-lg">Discord</span>
           </a>
 
-          <button id="headerAuthBtn" type="button" onclick="focusAuthSection()" aria-label="Iniciar sesión con Google o Discord" class="inline-flex items-center gap-gutter-xs rounded-full bg-dark-surface-container-high border border-dark-outline-variant px-gutter-sm sm:px-gutter-md py-gutter-xs sm:py-gutter-sm text-dark-on-surface font-label hover:border-dark-primary hover:text-dark-primary transition-colors duration-state-change ease-state-change">
-            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">login</span>
+          <button id="headerAuthBtn" type="button" onclick="handleHeaderAuthClick()" aria-label="Iniciar o cerrar sesión" class="inline-flex items-center gap-gutter-xs rounded-full bg-dark-surface-container-high border border-dark-outline-variant px-gutter-sm sm:px-gutter-md py-gutter-xs sm:py-gutter-sm text-dark-on-surface font-label hover:border-dark-primary hover:text-dark-primary transition-colors duration-state-change ease-state-change">
+            <span id="headerAuthIcon" class="material-symbols-outlined text-label-lg" aria-hidden="true">login</span>
             <span id="headerAuthLabel" data-design-text-token="label-lg" class="hidden sm:inline text-label-lg">Entrar</span>
           </button>
 
@@ -181,11 +212,56 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </header>
 
     <main class="flex-1">
+      <!-- INITIAL AUTH GATE -->
+      <section id="authGate" class="relative overflow-hidden">
+        <div class="relative max-w-[1200px] mx-auto px-page-margin lg:px-gutter-lg py-gutter-xl lg:py-section">
+          <div class="relative max-w-xl mx-auto rounded-lg lg:rounded-xl overflow-hidden border border-dark-outline-variant bg-dark-surface-container-low">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAdzeLq7-ocaTLrFZXHtv0LWn90MUl4r8tLSgmVr1g3h_1HhiMvnEaR2tDPowyf69whPNexeDA4HEuL2_vUcE7prkxSJlbuQ6sOfjzUcqP61Ne2YMlXUusmj0J2r9MYUP6yOG1-qHKOnna-ZM4ba4MTUkrPiCN8PYPWEU53mUviY5opOWZCkEnXKGGjHoCqQceYwG0Z5JF411-V-6Kc86z3hTZS0wiOc39X2IxZpwpYbCBUS6eix8I" alt="Sala virtual nocturna de KAI BOT" class="absolute inset-0 w-full h-full object-cover opacity-25" data-stitch-original-src="5d461fb080c9ebb6===../../images/kai_hero_lounge.jpg">
+            <div class="absolute inset-0 bg-gradient-to-b from-dark-surface-dim/90 via-dark-surface-dim/95 to-dark-surface-dim"></div>
+
+            <div class="relative z-10 p-gutter-lg sm:p-gutter-xl flex flex-col items-center text-center gap-gutter-md">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrArg2q7lNhGK5kNCwNsmyDuNizV9JE25SqhnFKwl1ilq_6IWoXDs-mm1M8GsPTJ-2HOxLZdffT2iCp1ciAts1aMHlpy2pnOVJNWsR9q-3-KBRP-Vye6ZP972rcjXB15J98H9y86NkbMZKFTbTxSPX6ArCVJSFPY9JeknuK2DCrfHYS_bCgdRmLc6gZCDa0QyKCihjP47WN3HQnYtb5SmgbPvQZfGPE8q582YkrST4PFzxE" alt="Mascota oficial de KAI BOT" class="w-20 h-20 rounded-lg object-cover border border-dark-primary/70 ring-2 ring-dark-primary/30 shadow-[0_0_24px_-6px_rgba(255,56,100,0.45)]" data-stitch-original-src="42e8e447a3c13c08===../../images/kai_mascot.jpg">
+
+              <div class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-dark-secondary-container border border-dark-outline-variant text-dark-on-secondary-container font-label text-label-sm">
+                <span class="material-symbols-outlined text-label-sm" aria-hidden="true">lock_open</span>
+                <span>Acceso al panel</span>
+              </div>
+
+              <h1 class="font-display text-display-lg-mobile sm:text-headline-lg text-dark-on-surface text-balance">
+                Inicia sesión en <span class="text-brand-red">KAI BOT</span>
+              </h1>
+
+              <p class="font-body text-body-md text-dark-on-surface-variant max-w-md text-pretty">
+                Conecta tu cuenta de Google o Discord para abrir el panel principal, configurar tus salas y sincronizar tu bot.
+              </p>
+
+              <div class="w-full flex flex-col gap-gutter-sm pt-gutter-xs">
+                <button type="button" onclick="signInWithProvider(&#39;google&#39;)" class="w-full inline-flex items-center justify-center gap-gutter-sm rounded-full bg-dark-primary px-gutter-xl py-gutter-sm sm:py-gutter-md text-dark-on-primary font-label text-label-lg hover:bg-dark-primary-container hover:text-dark-on-primary-container transition-colors duration-state-change ease-state-change">
+                  <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill="currentColor" d="M12 10.2v3.9h5.5c-.2 1.3-1.5 3.9-5.5 3.9-3.3 0-6-2.7-6-6s2.7-6 6-6c1.9 0 3.1.8 3.9 1.5l2.7-2.6C16.9 3.3 14.7 2.4 12 2.4 6.7 2.4 2.4 6.7 2.4 12s4.3 9.6 9.6 9.6c5.5 0 9.2-3.9 9.2-9.4 0-.6-.1-1.1-.2-1.6H12z"></path>
+                  </svg>
+                  <span>Continuar con Google</span>
+                </button>
+
+                <button type="button" onclick="signInWithProvider(&#39;discord&#39;)" class="w-full inline-flex items-center justify-center gap-gutter-sm rounded-full bg-discord-surface border border-discord px-gutter-xl py-gutter-sm sm:py-gutter-md text-discord-on-surface font-label text-label-lg hover:bg-discord transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-label-lg" aria-hidden="true">forum</span>
+                  <span>Continuar con Discord</span>
+                </button>
+              </div>
+
+              <p class="font-label text-label-sm text-dark-outline">
+                Al conectar Supabase, tu sesión y tus salas se guardarán automáticamente en la nube.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- HOME / LANDING VIEW -->
-      <section id="home" class="relative overflow-hidden">
+      <section id="home" class="hidden relative overflow-hidden">
         <div class="relative max-w-[1200px] mx-auto px-page-margin lg:px-gutter-lg py-gutter-lg lg:py-section">
           <div class="relative rounded-lg lg:rounded-xl overflow-hidden border border-dark-outline-variant bg-dark-surface-container-low">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrArfFavYFyuOu6crEmjte5AAPA6ZM5iusvS1-wt7gqzt9VvyxWUyW8XE-ZHyLOBfgidYl_4ZNGwYjyp822DWWUu1Qb_WmY1NIbMEgl_9CQ16A9jt7cGdbGf7F99BWKNzxRwZCZ5AUHV1tT6ZL1zAcpNJyDiS_Lqj6EYkbDdLW6eg4NydibPG86utC6FK0VhXdD7kGC_xB4fAQWKx3HPGtAH7eCd00h7io68LqM3NVR0pbOJMn5m3Rc" alt="Sala virtual nocturna de entretenimiento para IMVU" class="absolute inset-0 w-full h-full object-cover opacity-35" data-stitch-original-src="c50bf7d43ecdcfb1===../../images/kai_hero_lounge.jpg">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAdzeLq7-ocaTLrFZXHtv0LWn90MUl4r8tLSgmVr1g3h_1HhiMvnEaR2tDPowyf69whPNexeDA4HEuL2_vUcE7prkxSJlbuQ6sOfjzUcqP61Ne2YMlXUusmj0J2r9MYUP6yOG1-qHKOnna-ZM4ba4MTUkrPiCN8PYPWEU53mUviY5opOWZCkEnXKGGjHoCqQceYwG0Z5JF411-V-6Kc86z3hTZS0wiOc39X2IxZpwpYbCBUS6eix8I" alt="Sala virtual nocturna de entretenimiento para IMVU" class="absolute inset-0 w-full h-full object-cover opacity-35" data-stitch-original-src="5d461fb080c9ebb6===../../images/kai_hero_lounge.jpg">
             <div class="absolute inset-0 bg-gradient-to-b lg:bg-gradient-to-r from-dark-surface-dim via-dark-surface-dim/90 to-dark-surface-dim/70"></div>
 
             <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg lg:gap-gutter-xl items-center p-gutter-lg lg:p-gutter-xl">
@@ -225,7 +301,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <div class="lg:col-span-5">
                 <article class="rounded-lg bg-dark-surface-container/95 border border-dark-outline-variant p-gutter-md lg:p-gutter-lg flex flex-col gap-gutter-md">
                   <div class="flex items-center gap-gutter-md">
-                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrCmiT440b2Ao_vfaMnKcOl6dbxZg8a1BWLXBAOujYV1NOHNGGW7AOZ6FJ8Y5QChML21xyIJNQdwznrZG0_C8cvKeqgQz1kUz0gFdpuOgzbNmKq1k_Zqf8AfI_ET3ZPswtWBX3uOI30ix5cZ0Ja_6HEQcjilyGmJkdgGELEtabjl6iT3j5MBs9oyZhy8EXltbNKvXA7BqKBC4x6snh465ioGI2sdb1zXeo25I4jayd5l0qY" alt="Mascota oficial de KAI BOT" class="w-20 h-20 lg:w-24 lg:h-24 rounded-lg object-cover border border-dark-primary/70 ring-2 ring-dark-primary/30 shadow-[0_0_24px_-6px_rgba(255,56,100,0.45)] shrink-0" data-stitch-original-src="f8447a1750cf46ad===../../images/kai_mascot.jpg">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrArg2q7lNhGK5kNCwNsmyDuNizV9JE25SqhnFKwl1ilq_6IWoXDs-mm1M8GsPTJ-2HOxLZdffT2iCp1ciAts1aMHlpy2pnOVJNWsR9q-3-KBRP-Vye6ZP972rcjXB15J98H9y86NkbMZKFTbTxSPX6ArCVJSFPY9JeknuK2DCrfHYS_bCgdRmLc6gZCDa0QyKCihjP47WN3HQnYtb5SmgbPvQZfGPE8q582YkrST4PFzxE" alt="Mascota oficial de KAI BOT" class="w-20 h-20 lg:w-24 lg:h-24 rounded-lg object-cover border border-dark-primary/70 ring-2 ring-dark-primary/30 shadow-[0_0_24px_-6px_rgba(255,56,100,0.45)] shrink-0" data-stitch-original-src="42e8e447a3c13c08===../../images/kai_mascot.jpg">
                     <div class="flex flex-col gap-gutter-xs">
                       <span class="inline-flex items-center gap-gutter-xs self-start px-gutter-sm py-gutter-xs rounded-full bg-dark-secondary-container text-dark-on-secondary-container font-label text-label-sm">
                         <span class="material-symbols-outlined text-label-sm" aria-hidden="true">auto_awesome</span>
@@ -303,7 +379,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
             <!-- Persistent Mascot Guide Banner -->
             <article class="rounded-lg bg-dark-surface-container-high border border-dark-primary/40 p-gutter-md lg:p-gutter-lg flex items-start sm:items-center gap-gutter-md lg:gap-gutter-lg">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCmiT440b2Ao_vfaMnKcOl6dbxZg8a1BWLXBAOujYV1NOHNGGW7AOZ6FJ8Y5QChML21xyIJNQdwznrZG0_C8cvKeqgQz1kUz0gFdpuOgzbNmKq1k_Zqf8AfI_ET3ZPswtWBX3uOI30ix5cZ0Ja_6HEQcjilyGmJkdgGELEtabjl6iT3j5MBs9oyZhy8EXltbNKvXA7BqKBC4x6snh465ioGI2sdb1zXeo25I4jayd5l0qY" alt="Mascota KAI explicando la sección" class="w-16 h-16 lg:w-20 lg:h-20 rounded-lg object-cover border border-dark-primary/70 ring-2 ring-dark-primary/30 shadow-[0_0_24px_-6px_rgba(255,56,100,0.45)] shrink-0" data-stitch-original-src="f8447a1750cf46ad===../../images/kai_mascot.jpg">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrArg2q7lNhGK5kNCwNsmyDuNizV9JE25SqhnFKwl1ilq_6IWoXDs-mm1M8GsPTJ-2HOxLZdffT2iCp1ciAts1aMHlpy2pnOVJNWsR9q-3-KBRP-Vye6ZP972rcjXB15J98H9y86NkbMZKFTbTxSPX6ArCVJSFPY9JeknuK2DCrfHYS_bCgdRmLc6gZCDa0QyKCihjP47WN3HQnYtb5SmgbPvQZfGPE8q582YkrST4PFzxE" alt="Mascota KAI explicando la sección" class="w-16 h-16 lg:w-20 lg:h-20 rounded-lg object-cover border border-dark-primary/70 ring-2 ring-dark-primary/30 shadow-[0_0_24px_-6px_rgba(255,56,100,0.45)] shrink-0" data-stitch-original-src="42e8e447a3c13c08===../../images/kai_mascot.jpg">
               <div class="flex flex-col gap-gutter-xs flex-1">
                 <div class="flex flex-wrap items-center gap-gutter-sm">
                   <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-dark-secondary-container text-dark-on-secondary-container font-label text-label-sm">
@@ -945,17 +1021,50 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
 
     function start() {
+      if (!getAuthSession()) {
+        showToast("Inicia sesión con Google o Discord para continuar");
+        return;
+      }
+      document.getElementById("authGate").classList.add("hidden");
       document.getElementById("home").classList.add("hidden");
       document.getElementById("workspace").classList.remove("hidden");
       backToMenu();
-      window.scrollTo(0, 0);
+      animateView(document.getElementById("workspace"));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function animateView(el) {
+      if (!el) return;
+      el.classList.remove("kai-view-enter");
+      void el.offsetWidth;
+      el.classList.add("kai-view-enter");
+    }
+
+    function animateMascot() {
+      const speech = document.getElementById("mascotSpeech");
+      if (!speech) return;
+      speech.classList.remove("kai-mascot-pop");
+      void speech.offsetWidth;
+      speech.classList.add("kai-mascot-pop");
     }
 
     function goHome() {
       activeSection = null;
-      document.getElementById("home").classList.remove("hidden");
+      if (!getAuthSession()) {
+        const gate = document.getElementById("authGate");
+        gate.classList.remove("hidden");
+        document.getElementById("home").classList.add("hidden");
+        document.getElementById("workspace").classList.add("hidden");
+        animateView(gate);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+      const home = document.getElementById("home");
+      document.getElementById("authGate").classList.add("hidden");
+      home.classList.remove("hidden");
       document.getElementById("workspace").classList.add("hidden");
-      window.scrollTo(0, 0);
+      animateView(home);
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     const ROOMS_STORAGE_KEY = "kai_panel_rooms_v1";
@@ -1026,13 +1135,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       activeSection = id;
       const meta = sectionsMeta.find(s => s.id === id);
       const text = getSectionText(id);
+      const detailView = document.getElementById("panelDetailView");
       document.getElementById("dashboardGridView").classList.add("hidden");
-      document.getElementById("panelDetailView").classList.remove("hidden");
+      detailView.classList.remove("hidden");
       document.getElementById("panelContent").innerHTML = panels[id] || "";
       if (meta) {
         document.getElementById("mascotTopic").textContent = text.label;
         document.getElementById("mascotSpeech").textContent = text.tip;
         document.getElementById("panelCategoryBadge").innerHTML = `<span class="material-symbols-outlined text-label-sm" aria-hidden="true">${meta.icon}</span><span>${text.label}</span>`;
+        animateMascot();
       }
       renderModuleBar(id);
       if (id === "welcome") {
@@ -1045,18 +1156,22 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         syncLanguagePanelUI();
       }
       renderNavigation();
-      window.scrollTo(0, 0);
+      animateView(detailView);
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function backToMenu() {
       activeSection = null;
+      const gridView = document.getElementById("dashboardGridView");
       document.getElementById("panelDetailView").classList.add("hidden");
-      document.getElementById("dashboardGridView").classList.remove("hidden");
+      gridView.classList.remove("hidden");
       const t = uiTranslations[currentLang] || uiTranslations.es;
       document.getElementById("mascotTopic").textContent = t.mascotTopicHome;
       document.getElementById("mascotSpeech").textContent = t.mascotGreeting;
+      animateMascot();
       renderActiveRoomSummary();
       renderNavigation();
+      animateView(gridView);
     }
 
     function renderRoomsUI() {
@@ -1147,8 +1262,18 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     function removeRoom(index) {
       const rooms = loadRooms();
+      const removed = rooms[index];
       rooms.splice(index, 1);
       saveRooms(rooms);
+      if (removed && removed.name) {
+        try {
+          const raw = localStorage.getItem("kai_global_rooms_v1");
+          if (raw) {
+            const globalRooms = JSON.parse(raw).filter(r => r.name.toLowerCase() !== removed.name.toLowerCase());
+            localStorage.setItem("kai_global_rooms_v1", JSON.stringify(globalRooms));
+          }
+        } catch (e) {}
+      }
       if (selectedRoomIndex === index) {
         selectedRoomIndex = null;
       } else if (selectedRoomIndex !== null && selectedRoomIndex > index) {
@@ -1185,6 +1310,37 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       copyText(text);
     }
 
+    // Hook para Supabase: al conectar el backend, consultar la tabla global de salas
+    // (por ejemplo: rooms.room_code) para impedir que otro usuario registre una sala ya existente.
+    function isRoomRegisteredByAnotherUser(roomName) {
+      try {
+        const raw = localStorage.getItem("kai_global_rooms_v1");
+        if (!raw) return false;
+        const globalRooms = JSON.parse(raw);
+        if (!Array.isArray(globalRooms)) return false;
+        const session = getAuthSession();
+        const currentUid = session ? `${session.provider}:${session.name}` : "local";
+        const normalized = roomName.trim().toLowerCase();
+        return globalRooms.some(r => r.name && r.name.toLowerCase() === normalized && r.owner !== currentUid);
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function registerGlobalRoom(roomName) {
+      try {
+        const raw = localStorage.getItem("kai_global_rooms_v1");
+        const globalRooms = raw ? JSON.parse(raw) : [];
+        const session = getAuthSession();
+        const currentUid = session ? `${session.provider}:${session.name}` : "local";
+        const normalized = roomName.trim().toLowerCase();
+        if (!globalRooms.some(r => r.name && r.name.toLowerCase() === normalized)) {
+          globalRooms.push({ name: roomName.trim(), owner: currentUid });
+          localStorage.setItem("kai_global_rooms_v1", JSON.stringify(globalRooms));
+        }
+      } catch (e) {}
+    }
+
     function checkRoom() {
       const input = document.getElementById("roomInput");
       const value = input.value.trim();
@@ -1208,8 +1364,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const existingIdx = rooms.findIndex(r => r.name.toLowerCase() === value.toLowerCase());
       if (existingIdx !== -1) {
         selectedRoomIndex = existingIdx;
-        message.textContent = "Esta sala ya estaba añadida. Puedes editar su mensaje de bienvenida abajo.";
+        message.textContent = "Esta sala ya está añadida. Puedes editar su mensaje de bienvenida abajo.";
         renderRoomsUI();
+        showToast("Esta sala ya está añadida");
+        return;
+      }
+
+      if (isRoomRegisteredByAnotherUser(value)) {
+        message.textContent = "Esta sala ya está añadida por otro usuario. Solo su dueño puede editarla.";
+        showToast("Esta sala ya está añadida");
         return;
       }
 
@@ -1218,6 +1381,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         welcomeMessage: "¡Hola! Bienvenido/a a la sala. Usa !help para ver los juegos de KAI BOT."
       });
       saveRooms(rooms);
+      registerGlobalRoom(value);
       selectedRoomIndex = rooms.length - 1;
       input.value = "";
       message.textContent = "Sala añadida. Ya puedes editar el mensaje de bienvenida desde abajo.";
@@ -1301,6 +1465,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
 
     function openLanguageFromHeader() {
+      document.getElementById("authGate").classList.add("hidden");
       document.getElementById("home").classList.add("hidden");
       document.getElementById("workspace").classList.remove("hidden");
       openPanel("language");
@@ -1695,26 +1860,90 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       });
     }
 
-    function focusAuthSection() {
-      document.getElementById("home").classList.add("hidden");
-      document.getElementById("workspace").classList.remove("hidden");
-      backToMenu();
-      const bar = document.getElementById("authConnectBar");
-      if (bar) bar.scrollIntoView({ behavior: "smooth", block: "center" });
+    const AUTH_STORAGE_KEY = "kai_auth_session_v1";
+
+    function getAuthSession() {
+      try {
+        const raw = localStorage.getItem(AUTH_STORAGE_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function applyAuthState() {
+      const session = getAuthSession();
+      const gate = document.getElementById("authGate");
+      const home = document.getElementById("home");
+      const workspace = document.getElementById("workspace");
+      const authBtn = document.getElementById("headerAuthBtn");
+      const authIcon = document.getElementById("headerAuthIcon");
+      const authLabel = document.getElementById("headerAuthLabel");
+      const status = document.getElementById("authStatusText");
+
+      if (session) {
+        const label = session.provider === "discord" ? "Discord" : "Google";
+        if (gate) gate.classList.add("hidden");
+        if (home) {
+          home.classList.remove("hidden");
+          animateView(home);
+        }
+        if (workspace) workspace.classList.add("hidden");
+        if (authBtn) authBtn.classList.remove("hidden");
+        if (authIcon) authIcon.textContent = "logout";
+        if (authLabel) authLabel.textContent = "Salir";
+        if (status) {
+          status.textContent = "Sesión iniciada con " + label + " (vista previa local; conecta Supabase para sincronizar en la nube).";
+        }
+      } else {
+        if (gate) {
+          gate.classList.remove("hidden");
+          animateView(gate);
+        }
+        if (home) home.classList.add("hidden");
+        if (workspace) workspace.classList.add("hidden");
+        if (authBtn) authBtn.classList.add("hidden");
+        if (status) {
+          status.textContent = "Inicia sesión con Google o Discord para sincronizar tus salas cuando conectes Supabase.";
+        }
+      }
+    }
+
+    function handleHeaderAuthClick() {
+      if (getAuthSession()) {
+        signOutUser();
+      } else {
+        document.getElementById("authGate").classList.remove("hidden");
+        document.getElementById("home").classList.add("hidden");
+        document.getElementById("workspace").classList.add("hidden");
+        window.scrollTo(0, 0);
+      }
     }
 
     function signInWithProvider(provider) {
       const label = provider === "discord" ? "Discord" : "Google";
-      const status = document.getElementById("authStatusText");
-      if (status) {
-        status.textContent = "Listo para conectar con " + label + " en cuanto agregues tus claves de Supabase.";
-      }
-      showToast("Conecta Supabase para iniciar sesión con " + label);
+      try {
+        localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify({ provider }));
+      } catch (e) {}
+      applyAuthState();
+      showToast("Sesión iniciada con " + label + " (conecta Supabase para usar tu cuenta real)");
+      window.scrollTo(0, 0);
+    }
+
+    function signOutUser() {
+      try {
+        localStorage.removeItem(AUTH_STORAGE_KEY);
+      } catch (e) {}
+      activeSection = null;
+      applyAuthState();
+      showToast("Sesión cerrada");
+      window.scrollTo(0, 0);
     }
 
     renderNavigation();
     applyPageLanguage(currentLang);
     renderActiveRoomSummary();
+    applyAuthState();
   </script>
 
 
